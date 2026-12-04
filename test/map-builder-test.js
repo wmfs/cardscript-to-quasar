@@ -109,12 +109,28 @@ describe('Input.Map builder', () => {
       markersArrayPath: 'data.markers',
       markerShape: 'pin',
       markerColor: '#1d70b8',
-      markerActionLabel: "View 'incident'"
+      markerActionLabel: "View 'incident'",
+      markerOutlineColor: '#0b0c0c',
+      popupActionColor: '#1d70b8',
+      popupActionTextColor: 'nope'
     }, { })
+    expect(quasar).to.have.string('outline-color="#0b0c0c"')
+    expect(quasar).to.have.string('popup-action-color="#1d70b8"')
+    expect(quasar).to.not.have.string('popup-action-text-color')
     expect(quasar).to.have.string(':color="m.color || \'#1d70b8\'"')
     expect(quasar).to.have.string('shape="pin"')
     expect(quasar).to.have.string(':popupActionLabel="Array.isArray(m.launches) && m.launches.length ? \'View incident\' : null"')
     expect(quasar).to.have.string('@popupAction="start(\'pushCard\', m.launches[0].stateMachineName, m.launches[0].input, m.launches[0].title)"')
+  })
+
+  it('a selected marker', () => {
+    const quasar = MapBuilder({
+      id: 'incSummaryMap',
+      type: 'Map',
+      selectedMarkerColor: '#d4351c',
+      markers: [{ latitude: 'lat', longitude: 'lon', selected: true }]
+    }, { })
+    expect(quasar).to.have.string(':selected="true" selected-color="#d4351c"')
   })
 
   it('ignores a marker colour that is not hex', () => {

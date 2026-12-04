@@ -49,6 +49,11 @@ describe('addressPickerConfig', () => {
     expect(config.markerColor).to.eql('#1d70b8')
     expect(config.selectedMarkerColor).to.eql('#d4351c')
     expect(config.showSelectedMarkerLabel).to.eql(true)
+    expect(config.markerOutlineColor).to.eql('#ffffff')
+    expect(config.currentLocationMarkerColor).to.eql('#d4351c')
+    expect(config.popupActionColor).to.eql('#00703c')
+    expect(config.popupActionTextColor).to.eql('#ffffff')
+    expect(config.popupSecondaryTextColor).to.eql('#505a5f')
   })
 
   it('can be customised', () => {
@@ -62,6 +67,7 @@ describe('addressPickerConfig', () => {
       markerColor: '#0B0C0C',
       selectedMarkerColor: 'red; background: url(x)',
       showSelectedMarkerLabel: false,
+      popupActionColor: '#1d70b8',
       allowGeoLocation: false,
       resultsPerPage: 100,
       validation: { requiredIf: 'data.hasHome === true', message: 'Choose the home address' }
@@ -78,6 +84,7 @@ describe('addressPickerConfig', () => {
     expect(config.markerColor).to.eql('#0B0C0C')
     expect(config.selectedMarkerColor).to.eql('#d4351c') // not a hex colour, so the default
     expect(config.showSelectedMarkerLabel).to.eql(false)
+    expect(config.popupActionColor).to.eql('#1d70b8')
     expect(config.validation).to.eql({ required: false, requiredIf: 'data.hasHome === true', message: 'Choose the home address' })
   })
 })
