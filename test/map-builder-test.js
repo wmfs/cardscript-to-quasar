@@ -1,6 +1,7 @@
 /* eslint-env mocha */
 
 const InputMapBuilder = require('./../lib/builders/Input.Map')
+const MapBuilder = require('./../lib/builders/Map')
 const expect = require('chai').expect
 
 const tests = [
@@ -92,6 +93,33 @@ describe('Input.Map builder', () => {
 
     const quasar = InputMapBuilder(cardscript, { })
     expect(quasar).to.equal(expectedQuasar)
+  })
+
+  it('markers from an array keep their old look by default', () => {
+    const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers' }, { })
+    expect(quasar).to.have.string(':color="m.color"')
+    expect(quasar).to.not.have.string('shape=')
+    expect(quasar).to.not.have.string('popupAction')
+  })
+
+  it('markers from an array with shape, colour and a popup button', () => {
+    const quasar = MapBuilder({
+      id: 'iipMap',
+      type: 'Map',
+      markersArrayPath: 'data.markers',
+      markerShape: 'pin',
+      markerColor: '#1d70b8',
+      markerActionLabel: "View 'incident'"
+    }, { })
+    expect(quasar).to.have.string(':color="m.color || \'#1d70b8\'"')
+    expect(quasar).to.have.string('shape="pin"')
+    expect(quasar).to.have.string(':popupActionLabel="Array.isArray(m.launches) && m.launches.length ? \'View incident\' : null"')
+    expect(quasar).to.have.string('@popupAction="start(\'pushCard\', m.launches[0].stateMachineName, m.launches[0].input, m.launches[0].title)"')
+  })
+
+  it('ignores a marker colour that is not hex', () => {
+    const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerColor: 'red" onclick="x' }, { })
+    expect(quasar).to.have.string(':color="m.color"')
   })
 
   for (const test of tests) {
