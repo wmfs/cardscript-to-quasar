@@ -45,6 +45,10 @@ describe('addressPickerConfig', () => {
     expect(config.showMap).to.eql(true)
     expect(config.markerClick).to.eql('confirm')
     expect(config.markerActionLabel).to.eql('Choose this address')
+    expect(config.markerShape).to.eql('pin')
+    expect(config.markerColor).to.eql('#1d70b8')
+    expect(config.selectedMarkerColor).to.eql('#d4351c')
+    expect(config.showSelectedMarkerLabel).to.eql(true)
   })
 
   it('can be customised', () => {
@@ -54,6 +58,10 @@ describe('addressPickerConfig', () => {
       manualEntryFields: ['buildingName', { key: 'addressLine1', title: 'Street' }, 'postcode'],
       showMap: false,
       markerClick: 'select',
+      markerShape: 'dot',
+      markerColor: '#0B0C0C',
+      selectedMarkerColor: 'red; background: url(x)',
+      showSelectedMarkerLabel: false,
       allowGeoLocation: false,
       resultsPerPage: 100,
       validation: { requiredIf: 'data.hasHome === true', message: 'Choose the home address' }
@@ -66,6 +74,10 @@ describe('addressPickerConfig', () => {
     ])
     expect(config.resultsPerPage).to.eql(50)
     expect(config.markerClick).to.eql('select')
+    expect(config.markerShape).to.eql('dot')
+    expect(config.markerColor).to.eql('#0B0C0C')
+    expect(config.selectedMarkerColor).to.eql('#d4351c') // not a hex colour, so the default
+    expect(config.showSelectedMarkerLabel).to.eql(false)
     expect(config.validation).to.eql({ required: false, requiredIf: 'data.hasHome === true', message: 'Choose the home address' })
   })
 })
