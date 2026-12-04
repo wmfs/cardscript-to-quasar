@@ -50,7 +50,7 @@ describe('addressPickerConfig', () => {
     expect(config.selectedMarkerColor).to.eql('#d4351c')
     expect(config.showSelectedMarkerLabel).to.eql(true)
     expect(config.markerOutlineColor).to.eql('#ffffff')
-    expect(config.currentLocationMarkerColor).to.eql('#d4351c')
+    expect(config.currentLocationMarkerColor).to.eql('#1d70b8')
     expect(config.popupActionColor).to.eql('#00703c')
     expect(config.popupActionTextColor).to.eql('#ffffff')
     expect(config.popupSecondaryTextColor).to.eql('#505a5f')

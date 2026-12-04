@@ -133,6 +133,15 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string(':selected="true" selected-color="#d4351c"')
   })
 
+  it('a selected marker with a label', () => {
+    const quasar = MapBuilder({
+      id: 'incSummaryMap',
+      type: 'Map',
+      markers: [{ latitude: 'lat', longitude: 'lon', selected: true, selectedLabel: '{{ data.gazetteer.addressLabel }}' }]
+    }, { })
+    expect(quasar).to.have.string(':selected-label="data.gazetteer.addressLabel"')
+  })
+
   it('ignores a marker colour that is not hex', () => {
     const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerColor: 'red" onclick="x' }, { })
     expect(quasar).to.have.string(':color="m.color"')
