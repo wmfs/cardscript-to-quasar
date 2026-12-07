@@ -54,6 +54,19 @@ describe('addressPickerConfig', () => {
     expect(config.popupActionColor).to.eql('#00703c')
     expect(config.popupActionTextColor).to.eql('#ffffff')
     expect(config.popupSecondaryTextColor).to.eql('#505a5f')
+    expect(config.nearbyEndpoint).to.eql('wmfs_addressPickerNearby_1_0')
+    expect(config.nearbyRadius).to.eql(40)
+    expect(config.suggestRadius).to.eql(250)
+    expect(config.nearbyLimit).to.eql(3)
+    expect(config.showFieldHints).to.eql(true)
+  })
+
+  it('pin suggestions can be tuned or turned off', () => {
+    const config = addressPickerConfig({ id: 'selectedUprn', nearbyEndpoint: false, nearbyRadius: 9999, nearbyLimit: 5, showFieldHints: false })
+    expect(config.nearbyEndpoint).to.eql(null)
+    expect(config.nearbyRadius).to.eql(500)
+    expect(config.nearbyLimit).to.eql(5)
+    expect(config.showFieldHints).to.eql(false)
   })
 
   it('can be customised', () => {
