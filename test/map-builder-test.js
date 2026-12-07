@@ -142,6 +142,13 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string(':selected-label="data.gazetteer.addressLabel"')
   })
 
+  it('marker details in a panel, with hover tooltips', () => {
+    const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerDetails: 'panel', selectedMarkerColor: '#d4351c' }, { })
+    expect(quasar).to.have.string(':marker-panel="true"')
+    expect(quasar).to.have.string('selected-color="#d4351c"')
+    expect(quasar).to.have.string(':hover-label="Array.isArray(m.label)')
+  })
+
   it('ignores a marker colour that is not hex', () => {
     const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerColor: 'red" onclick="x' }, { })
     expect(quasar).to.have.string(':color="m.color"')
