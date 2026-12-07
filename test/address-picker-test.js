@@ -56,6 +56,26 @@ describe('addressPickerConfig', () => {
     expect(config.popupSecondaryTextColor).to.eql('#505a5f')
   })
 
+  it('wording, map settings, default centre and still map', () => {
+    const config = addressPickerConfig({
+      id: 'selectedUprn',
+      text: { cantFind: 'Address not listed?', bad: 3 },
+      map: { zoom: 14, height: '400px', unknown: true },
+      defaultCentre: { latitude: 51.5, longitude: -0.12 },
+      staticMapStyle: 'mapbox/light-v11',
+      staticMapZoom: 18
+    })
+    expect(config.text).to.eql({ cantFind: 'Address not listed?' })
+    expect(config.map).to.eql({ zoom: 14, height: '400px' })
+    expect(config.defaultCentre).to.eql({ latitude: 51.5, longitude: -0.12 })
+    expect(config.staticMapStyle).to.eql('mapbox/light-v11')
+    expect(config.staticMapZoom).to.eql(18)
+    const defaults = addressPickerConfig({ id: 'selectedUprn', staticMapStyle: 'https://evil', defaultCentre: { latitude: 'x' } })
+    expect(defaults.staticMapStyle).to.eql('mapbox/streets-v11')
+    expect(defaults.defaultCentre).to.eql({ latitude: 52.4862, longitude: -1.8904 })
+    expect(defaults.text).to.eql({})
+  })
+
   it('can be customised', () => {
     const config = addressPickerConfig({
       id: 'home_uprn',

@@ -149,6 +149,26 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string(':hover-label="Array.isArray(m.label)')
   })
 
+  it('map settings, wording and label font', () => {
+    const quasar = MapBuilder({
+      id: 'm',
+      type: 'Map',
+      markersArrayPath: 'data.markers',
+      zoom: 14,
+      mapHeight: '400px',
+      mapText: { close: 'Cau' },
+      mapStyles: [{ value: 'streets', label: 'Streets', style: 'mapbox://styles/mapbox/streets-v12' }],
+      labelFont: ['DIN Pro Medium'],
+      tooltipMaxWidth: '300px'
+    }, { })
+    expect(quasar).to.have.string(':zoom="14"')
+    expect(quasar).to.have.string(':height="&quot;400px&quot;"')
+    expect(quasar).to.have.string(':text="{&quot;close&quot;:&quot;Cau&quot;}"')
+    expect(quasar).to.have.string(':map-styles="[{&quot;value&quot;:&quot;streets&quot;')
+    expect(quasar).to.have.string(':label-font="[&quot;DIN Pro Medium&quot;]"')
+    expect(quasar).to.have.string('tooltip-max-width="300px"')
+  })
+
   it('ignores a marker colour that is not hex', () => {
     const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerColor: 'red" onclick="x' }, { })
     expect(quasar).to.have.string(':color="m.color"')
