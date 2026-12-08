@@ -1,3 +1,14 @@
+## [1.273.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.272.0...v1.273.0) (2026-12-08)
+
+### New Feature(s) :rocket:
+
+* [sc-34700] Address picker (Input.Address) and consistent map pins and popups ([#481](https://github.com/wmfs/cardscript-to-quasar/issues/481)) ([26ef798](https://github.com/wmfs/cardscript-to-quasar/commit/26ef798b77d83c5fc174090b24f204e344325c59))
+
+### CICD Configuration Changes :construction_worker:
+
+* add tymly-ci commit check [sc-34622] ([1e68923](https://github.com/wmfs/cardscript-to-quasar/commit/1e6892374126ba99f7e72a149c415e3ac91005a7))
+* use wmfs/tymly-ci@1 [sc-34622] ([#480](https://github.com/wmfs/cardscript-to-quasar/issues/480)) ([8e1cff5](https://github.com/wmfs/cardscript-to-quasar/commit/8e1cff5d18599f0316d8ffaa25db5b1896e64d02))
+
 ## [1.272.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.271.1...v1.272.0) (2026-10-30)
 
 ### Build system dependencies :hammer:
