@@ -60,13 +60,13 @@ describe('addressPickerConfig', () => {
     const config = addressPickerConfig({
       id: 'selectedUprn',
       text: { cantFind: 'Address not listed?', bad: 3 },
-      map: { zoom: 14, height: '400px', unknown: true },
+      map: { zoom: 14, height: '400px', scale: true, fullscreen: true, geolocate: true, hidePoi: true, unknown: true },
       defaultCentre: { latitude: 51.5, longitude: -0.12 },
       staticMapStyle: 'mapbox/light-v11',
       staticMapZoom: 18
     })
     expect(config.text).to.eql({ cantFind: 'Address not listed?' })
-    expect(config.map).to.eql({ zoom: 14, height: '400px' })
+    expect(config.map).to.eql({ zoom: 14, height: '400px', scale: true, fullscreen: true, geolocate: true, hidePoi: true })
     expect(config.defaultCentre).to.eql({ latitude: 51.5, longitude: -0.12 })
     expect(config.staticMapStyle).to.eql('mapbox/light-v11')
     expect(config.staticMapZoom).to.eql(18)

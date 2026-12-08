@@ -159,7 +159,11 @@ describe('Input.Map builder', () => {
       mapText: { close: 'Cau' },
       mapStyles: [{ value: 'streets', label: 'Streets', style: 'mapbox://styles/mapbox/streets-v12' }],
       labelFont: ['DIN Pro Medium'],
-      tooltipMaxWidth: '300px'
+      tooltipMaxWidth: '300px',
+      scale: true,
+      fullscreen: true,
+      geolocate: true,
+      hidePoi: true
     }, { })
     expect(quasar).to.have.string(':zoom="14"')
     expect(quasar).to.have.string(':height="&quot;400px&quot;"')
@@ -167,6 +171,10 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string(':map-styles="[{&quot;value&quot;:&quot;streets&quot;')
     expect(quasar).to.have.string(':label-font="[&quot;DIN Pro Medium&quot;]"')
     expect(quasar).to.have.string('tooltip-max-width="300px"')
+    expect(quasar).to.have.string(':scale="true"')
+    expect(quasar).to.have.string(':fullscreen="true"')
+    expect(quasar).to.have.string(':geolocate="true"')
+    expect(quasar).to.have.string(':hide-poi="true"')
   })
 
   it('ignores a marker colour that is not hex', () => {
