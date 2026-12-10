@@ -98,7 +98,9 @@ describe('Input.Map builder', () => {
   it('markers from an array keep their old look by default', () => {
     const quasar = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers' }, { })
     expect(quasar).to.have.string(':color="m.color"')
-    expect(quasar).to.not.have.string('shape=')
+    // each marker can set its own shape, e.g. 'vehicle'; otherwise the default dot
+    expect(quasar).to.have.string(':shape="m.shape"')
+    expect(quasar).to.have.string(':key="m.id || idx"')
     expect(quasar).to.not.have.string('popupAction')
   })
 
@@ -118,7 +120,7 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string('popup-action-color="#1d70b8"')
     expect(quasar).to.not.have.string('popup-action-text-color')
     expect(quasar).to.have.string(':color="m.color || \'#1d70b8\'"')
-    expect(quasar).to.have.string('shape="pin"')
+    expect(quasar).to.have.string(':shape="m.shape || \'pin\'"')
     expect(quasar).to.have.string(':popupActionLabel="Array.isArray(m.launches) && m.launches.length ? \'View incident\' : null"')
     expect(quasar).to.have.string('@popupAction="start(\'pushCard\', m.launches[0].stateMachineName, m.launches[0].input, m.launches[0].title)"')
   })
