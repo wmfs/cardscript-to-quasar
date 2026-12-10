@@ -65,6 +65,10 @@ const quasarTemplate = cardscriptToQuasar(
 | `imageSourceTemplate` | This is a string-template for use by Cardscript components such as [Jumbotron](https://wmfs.github.io/tymly-website/reference/cardscript/elements/jumbotron.html#backgroundimage) to conjure a full reference to an image. Defaults to `url(statics/${imagePath})`. Note `imagePath` here is the value provided in the Cardscript config for the component (e.g. the value of `backgroundImage` in the case of the Jumbotron).|
 
 
+## Developing a component
+
+Adding or changing an element touches several packages: see [CONTRIBUTING.md](CONTRIBUTING.md) for the steps, the release order and a checklist.
+
 ## <a name="test"></a>Testing
 
 ```bash
