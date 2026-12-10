@@ -1,3 +1,18 @@
+## [1.274.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.273.0...v1.274.0) (2026-12-10)
+
+### New Feature(s) :rocket:
+
+* [sc-34967] remove unused Cardscript elements; List badges read color ([3952d60](https://github.com/wmfs/cardscript-to-quasar/commit/3952d60650d8d0ba7428931f0a649f8da1231416))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency cz-conventional-changelog to v6 ([#485](https://github.com/wmfs/cardscript-to-quasar/issues/485)) ([710614e](https://github.com/wmfs/cardscript-to-quasar/commit/710614ee05ca3282ddaccae0033000fdcafa261f))
+* **deps-dev:** update dependency semantic-release to v26 ([#486](https://github.com/wmfs/cardscript-to-quasar/issues/486)) ([84c0aa9](https://github.com/wmfs/cardscript-to-quasar/commit/84c0aa9878bf28837f71909251a479e6e4961500))
+
+### Chores :pencil2:
+
+* [sc-34967] Usage scan and removal review: merge or remove unused, redundant and risky Cardscript elements ([#483](https://github.com/wmfs/cardscript-to-quasar/issues/483)) ([4f214a4](https://github.com/wmfs/cardscript-to-quasar/commit/4f214a4cacfa80927df235c4bbeee9def5d593ac))
+
 ## [1.273.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.272.0...v1.273.0) (2026-12-08)
 
 ### New Feature(s) :rocket:
