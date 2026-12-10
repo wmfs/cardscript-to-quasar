@@ -1,3 +1,9 @@
+## [1.275.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.274.0...v1.275.0) (2026-12-10)
+
+### New Feature(s) :rocket:
+
+* [sc-34425] Cardscript component gallery, attribute reference and card designer ([#478](https://github.com/wmfs/cardscript-to-quasar/issues/478)) ([fee290b](https://github.com/wmfs/cardscript-to-quasar/commit/fee290b910e4c018aa2197c806035d9a8f6917ae))
+
 ## [1.274.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.273.0...v1.274.0) (2026-12-10)
 
 ### New Feature(s) :rocket:
