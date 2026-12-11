@@ -1,3 +1,9 @@
+## [1.276.1](https://github.com/wmfs/cardscript-to-quasar/compare/v1.276.0...v1.276.1) (2026-12-11)
+
+### Bug Fix(es) :bug:
+
+* [sc-35119] Jumbotron white wash and vertical MarkupTable with wrapCells render nothing (duplicate attributes) ([#489](https://github.com/wmfs/cardscript-to-quasar/issues/489)) ([c89ec81](https://github.com/wmfs/cardscript-to-quasar/commit/c89ec816d865a76e13e377816e238b6ad37d8f38))
+
 ## [1.276.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.275.0...v1.276.0) (2026-12-11)
 
 ### New Feature(s) :rocket:
