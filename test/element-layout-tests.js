@@ -22,7 +22,7 @@ describe('spacing, separator and id on builders that used to ignore them', funct
     const apiLookup = build({ type: 'Input.ApiLookup', id: 'search', separator: true })
     apiLookupTracker.apiLookup.pop() // no EndInput.ApiLookup here, so leave the tracker as it was
     expect(apiLookup.match(/style="/g)).to.have.length(1)
-    expect(apiLookup).to.include(`style="border: 1px solid #e0e0e0; ${SEPARATOR}"`)
+    expect(apiLookup).to.include(`style="border: 1px solid var(--colour-border-strong, #858b8f); ${SEPARATOR}"`)
   })
 
   it('adds spacing to container tags', function () {
