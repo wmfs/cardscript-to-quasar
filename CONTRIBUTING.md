@@ -27,6 +27,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 - Use `ComponentBuilder` and the shared helpers in `lib/utils`: `applyElementLayout` (spacing and separator, only when set), `applyComponentId`, `applyTitleLabel`, `applyTooltip`. `showWhen` is handled by `ComponentBuilder`
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
+- Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/color-reference.js` gives `var(--colour-border, #b1b4b6)`; the frontend sets the values in `src/css/tokens.scss`. Hints use the `form-hint` class
 - Tests in `test/`
 
 ## 4. Packages keyed by element type
