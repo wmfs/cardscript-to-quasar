@@ -1,3 +1,9 @@
+## [1.276.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.275.0...v1.276.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* [sc-34750] CI check that cardscript builders and schema match ([#487](https://github.com/wmfs/cardscript-to-quasar/issues/487)) ([82d7a45](https://github.com/wmfs/cardscript-to-quasar/commit/82d7a45044565d728a0c970cd690ef710903fabb))
+
 ## [1.275.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.274.0...v1.275.0) (2026-12-10)
 
 ### New Feature(s) :rocket:
