@@ -29,6 +29,9 @@ jobs:
           name: test
           command: npm test
       - run:
+          name: check the builders match the schema
+          command: npx --yes -p @wmfs/cardscript-attributes@1 cardscript-check --mode builders --builders lib/builders --against latest
+      - run:
           name: codecov
           command: npm run coverage
   lint:
