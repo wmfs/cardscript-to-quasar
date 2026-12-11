@@ -1,3 +1,9 @@
+## [1.277.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.276.1...v1.277.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* cardscript plugins; Input.Address moves to tymly-address-picker [sc-34960] ([#488](https://github.com/wmfs/cardscript-to-quasar/issues/488)) ([b28258c](https://github.com/wmfs/cardscript-to-quasar/commit/b28258cd5f33b605b15367b0785e483a26eb835b))
+
 ## [1.276.1](https://github.com/wmfs/cardscript-to-quasar/compare/v1.276.0...v1.276.1) (2026-12-11)
 
 ### Bug Fix(es) :bug:
