@@ -1,3 +1,9 @@
+## [1.280.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.279.0...v1.280.0) (2026-12-14)
+
+### New Feature(s) :rocket:
+
+* [sc-34748] One spacing scale for every component ([#495](https://github.com/wmfs/cardscript-to-quasar/issues/495)) ([4824e3a](https://github.com/wmfs/cardscript-to-quasar/commit/4824e3a8951c8c8aca2567d183b55509a8fae145))
+
 ## [1.279.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.278.0...v1.279.0) (2026-12-14)
 
 ### New Feature(s) :rocket:
