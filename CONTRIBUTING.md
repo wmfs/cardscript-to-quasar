@@ -49,7 +49,8 @@ Only where your element needs it. Several of these keep their own list of contai
 ## 5. Host app
 
 - Register any new Vue component the builder outputs
-- New action: handle its event
+- New action that stays in the card (tabs, selection, card lists): emit an event with `action(...)` and handle it
+- Anything that needs the host's backend (opening something, fetching data, uploading): `hostRequest` from `lib/utils/host-request.js`. Never call the backend directly. Add the request to "Host" in cardscript-schema's README
 
 ## 6. Backend
 
