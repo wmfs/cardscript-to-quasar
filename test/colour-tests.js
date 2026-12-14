@@ -24,8 +24,8 @@ describe('one colour list on design tokens (sc-34749)', function () {
   })
 
   it('grey uses the secondary text colour for text and the neutral for fills', () => {
-    expect(colour('grey')).to.eql('text-secondary')
-    expect(line('grey')).to.eql('text-secondary')
+    expect(colour('grey')).to.eql('subtle')
+    expect(line('grey')).to.eql('subtle')
     expect(fill('grey')).to.eql({ color: 'neutral', textColor: 'on-neutral' })
     expect(tint('grey')).to.eql('bg-neutral')
   })
@@ -37,8 +37,8 @@ describe('one colour list on design tokens (sc-34749)', function () {
       expect(fill(name)).to.eql(fill(token))
       expect(tint(name)).to.eql(tint(token))
     }
-    expect(colour('dark')).to.eql('text')
-    expect(colour('black')).to.eql('text')
+    expect(colour('dark')).to.eql('body')
+    expect(colour('black')).to.eql('body')
   })
 
   it('unknown names give nothing', () => {
@@ -68,7 +68,7 @@ describe('components use the colour list (sc-34749)', function () {
 
   it('TextBlock text', () => {
     expect(TextBlock({ type: 'TextBlock', text: 'Hi', color: 'attention' }, {})).to.include('text-danger')
-    expect(TextBlock({ type: 'TextBlock', text: 'Hi', color: 'light' }, {})).to.include('text-text-secondary')
+    expect(TextBlock({ type: 'TextBlock', text: 'Hi', color: 'light' }, {})).to.include('text-subtle')
     expect(TextBlock({ type: 'TextBlock', text: 'Hi', color: 'live' }, {})).to.include('text-live')
   })
 

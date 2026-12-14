@@ -89,7 +89,7 @@ describe('lines on white (sc-35040 review)', function () {
 
   it('light and standard tab bars use the secondary text colour', () => {
     const html = TabSetBuilder({ type: 'TabSet', id: 't', color: 'light', tabs: [{ title: 'One' }] }, {})
-    expect(html).to.include('indicator-color="text-secondary"')
+    expect(html).to.include('indicator-color="subtle"')
   })
 
   it('outlined light badges use the secondary text colour', () => {
@@ -97,7 +97,7 @@ describe('lines on white (sc-35040 review)', function () {
     const source = builder.addTag('div')
     applyBadge({ source, color: 'standard', text: 'Draft', outline: true })
     const html = builder.compile()
-    expect(html).to.include('color="text-secondary"')
+    expect(html).to.include('color="subtle"')
     expect(html).to.not.include('grey-5')
   })
 })
