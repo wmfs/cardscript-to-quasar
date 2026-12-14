@@ -27,7 +27,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 - Use `ComponentBuilder` and the shared helpers in `lib/utils`: `applyElementLayout` (spacing and separator, only when set), `applyComponentId`, `applyTitleLabel`, `applyTooltip`. `showWhen` is handled by `ComponentBuilder`
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
-- Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/color-reference.js` gives `var(--colour-border, #b1b4b6)`; the frontend sets the values in `src/css/tokens.scss`. Hints use the `form-hint` class
+- Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/color-reference.js` gives `var(--colour-border, #b1b4b6)`; the host app sets the values. Hints use the `form-hint` class
 - Tests in `test/`
 
 ## 4. Packages keyed by element type
@@ -45,10 +45,10 @@ Only where your element needs it. Several of these keep their own list of contai
 | `cardscript-post-processor` | Hidden values in submitted data (via `cardscript-collections.json`) | Containers (collections file only) |
 | `json-schema-to-cardscript` | Scaffolds cards from model fields | Inputs a model field should map to |
 
-## 5. Frontend (tymly-frontend-quasar-v2)
+## 5. Host app
 
-- Register any new Vue component in `src/components/CardscriptComponent.vue`
-- New action: handle its event in `src/components/ExecutionComponent.vue`
+- Register any new Vue component the builder outputs
+- New action: handle its event
 
 ## 6. Backend
 
