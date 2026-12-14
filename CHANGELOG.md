@@ -1,3 +1,17 @@
+## [1.278.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.277.0...v1.278.0) (2026-12-14)
+
+### New Feature(s) :rocket:
+
+* [sc-35040] Implement design tokens in app.scss, Quasar variables and builder CSS ([#492](https://github.com/wmfs/cardscript-to-quasar/issues/492)) ([846300d](https://github.com/wmfs/cardscript-to-quasar/commit/846300df0411ccf4dfe82230c68557dfaccc8f90))
+
+### Documentation Changes :memo:
+
+* guide to developing a cardscript component [sc-35118] ([#490](https://github.com/wmfs/cardscript-to-quasar/issues/490)) ([6e5d266](https://github.com/wmfs/cardscript-to-quasar/commit/6e5d266469e4d6a4f141235bc6ea07f4d546d115))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.24.0 ([#491](https://github.com/wmfs/cardscript-to-quasar/issues/491)) ([1e7afdf](https://github.com/wmfs/cardscript-to-quasar/commit/1e7afdf8a0490571547962ac5574b884d2049c89))
+
 ## [1.277.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.276.1...v1.277.0) (2026-12-11)
 
 ### New Feature(s) :rocket:
