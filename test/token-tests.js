@@ -81,3 +81,23 @@ describe('colour fills and tints (sc-35040)', function () {
     expect(html.match(/color="neutral" text-color="on-neutral"/g)).to.have.length(2)
   })
 })
+
+describe('lines on white (sc-35040 review)', function () {
+  const TabSetBuilder = require('./../lib/builders/TabSet')
+  const ComponentBuilder2 = require('./../lib/utils/Component-builder')
+  const applyBadge = require('./../lib/utils/apply-badge')
+
+  it('light and standard tab bars use the secondary text colour', () => {
+    const html = TabSetBuilder({ type: 'TabSet', id: 't', color: 'light', tabs: [{ title: 'One' }] }, {})
+    expect(html).to.include('indicator-color="text-secondary"')
+  })
+
+  it('outlined light badges use the secondary text colour', () => {
+    const builder = new ComponentBuilder2({ type: 'TextBlock' })
+    const source = builder.addTag('div')
+    applyBadge({ source, color: 'standard', text: 'Draft', outline: true })
+    const html = builder.compile()
+    expect(html).to.include('color="text-secondary"')
+    expect(html).to.not.include('grey-5')
+  })
+})
