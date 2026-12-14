@@ -31,3 +31,27 @@ describe('Run some Cardscript-to-Quasar conversions', function () {
   //   console.log(quasarTemplate)
   // })
 })
+
+describe('Card actions (sc-35216)', function () {
+  it('wraps the card\'s own actions in card-actions, so the host app can keep them on screen', function () {
+    const { template } = cardscriptToQuasar({
+      type: 'AdaptiveCard',
+      body: [{ type: 'TextBlock', text: 'Hello' }],
+      actions: [{ type: 'Action.Submit', title: 'Save' }]
+    })
+    expect(template).to.match(/<div class="card-actions q-mt-md">\s*<q-btn label="Save"/)
+  })
+
+  it('leaves out card-actions when the card has no actions', function () {
+    const { template } = cardscriptToQuasar({ type: 'AdaptiveCard', body: [{ type: 'TextBlock', text: 'Hello' }] })
+    expect(template).to.not.include('card-actions')
+  })
+
+  it('does not add card-actions to an ActionSet in the body', function () {
+    const { template } = cardscriptToQuasar({
+      type: 'AdaptiveCard',
+      body: [{ type: 'ActionSet', actions: [{ type: 'Action.Submit', title: 'Go' }] }]
+    })
+    expect(template).to.not.include('card-actions')
+  })
+})
