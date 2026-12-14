@@ -3,7 +3,7 @@
 'use strict'
 const chai = require('chai')
 const expect = chai.expect
-const { COLORS, token } = require('./../lib/utils/color-reference')
+const { colour, token } = require('./../lib/utils/color-reference')
 const TabSet = require('./../lib/builders/TabSet')
 const Container = require('./../lib/builders/Container')
 const applyTitleLabel = require('./../lib/utils/apply-title-label')
@@ -19,13 +19,13 @@ describe('design token tests (sc-35040)', function () {
     expect(() => token('colour-nope')).to.throw('Unknown design token: colour-nope')
   })
 
-  it('warning maps to the Quasar warning colour, which the host app maps to colour-warn', () => {
-    expect(COLORS.warning).to.eql('warning')
+  it('warning maps to the warn token', () => {
+    expect(colour('warning')).to.eql('warn')
   })
 
   it('TabSet uses the indicator for the selected tab, with no grey box classes', () => {
     const html = TabSet({ type: 'TabSet', id: 'tabs', tabs: [{ title: 'One' }, { title: 'Two' }] }, {})
-    expect(html).to.include('indicator-color="primary"')
+    expect(html).to.include('indicator-color="brand"')
     expect(html).to.not.include('active-tab-border')
     expect(html).to.not.include('active-bg-color')
     expect(html).to.not.include('text-dark')
@@ -89,7 +89,7 @@ describe('lines on white (sc-35040 review)', function () {
 
   it('light and standard tab bars use the secondary text colour', () => {
     const html = TabSetBuilder({ type: 'TabSet', id: 't', color: 'light', tabs: [{ title: 'One' }] }, {})
-    expect(html).to.include('indicator-color="text-secondary"')
+    expect(html).to.include('indicator-color="subtle"')
   })
 
   it('outlined light badges use the secondary text colour', () => {
@@ -97,7 +97,7 @@ describe('lines on white (sc-35040 review)', function () {
     const source = builder.addTag('div')
     applyBadge({ source, color: 'standard', text: 'Draft', outline: true })
     const html = builder.compile()
-    expect(html).to.include('color="text-secondary"')
+    expect(html).to.include('color="subtle"')
     expect(html).to.not.include('grey-5')
   })
 })
