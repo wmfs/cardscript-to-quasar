@@ -28,7 +28,7 @@ describe('Plugin elements', () => {
       type: 'AdaptiveCard',
       body: [{ type: 'Test.Widget', id: 'w', spacing: 'small', showWhen: 'data.on' }]
     })
-    expect(template).to.contain('<template v-if="data.on"><test-widget :model="data" id="CARDSCRIPT_w" class="q-py-sm"></test-widget></template>')
+    expect(template).to.contain('<template v-if="data.on"><test-widget :model="data" id="CARDSCRIPT_w" class="space-py-1"></test-widget></template>')
   })
 
   it('ignores types nobody registered', () => {

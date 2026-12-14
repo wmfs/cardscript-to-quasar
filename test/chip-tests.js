@@ -10,59 +10,43 @@ describe('badge construction tests', function () {
     const badge = Chip({
       style: 'badge',
       icon: null,
-      text: 'TEXT',
-      topSpacing: null
+      text: 'TEXT'
     }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-md">TEXT</q-badge>')
+    expect(badge).to.eql('<q-badge multi-line class="space-ma-1">TEXT</q-badge>')
   })
 
   it('icon and text', function () {
     const badge = Chip({
       style: 'badge',
       icon: 'repeat',
-      text: 'TEXT',
-      topSpacing: null
+      text: 'TEXT'
     }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-md">TEXT<q-icon name="repeat"></q-icon></q-badge>')
+    expect(badge).to.eql('<q-badge multi-line class="space-ma-1">TEXT<q-icon name="repeat"></q-icon></q-badge>')
+  })
+})
+
+describe('tag spacing (sc-34748)', function () {
+  it('even space around a tag when spacing is not set', function () {
+    expect(Chip({ text: 'TEXT', spacing: null }, null)).to.include('<q-chip class="space-ma-1 chip-outlined">')
+    expect(Chip({ style: 'badge', text: 'TEXT' }, null)).to.include('class="space-ma-1"')
   })
 
-  it('icon and text with undefined top spacing', function () {
-    const badge = Chip({
-      style: 'badge',
-      icon: 'repeat',
-      text: 'TEXT',
-      topSpacing: null
-    }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-md">TEXT<q-icon name="repeat"></q-icon></q-badge>')
+  it('spacing sets the space above and below from the spacing scale', function () {
+    const cases = {
+      none: 'space-my-0',
+      small: 'space-my-1',
+      default: 'space-my-2',
+      medium: 'space-my-4',
+      large: 'space-my-6',
+      extraLarge: 'space-my-8'
+    }
+    for (const [spacing, expected] of Object.entries(cases)) {
+      expect(Chip({ style: 'badge', text: 'TEXT', spacing }, null)).to.include(`class="${expected} space-mx-1"`)
+      expect(Chip({ text: 'TEXT', spacing }, null)).to.include(`class="${expected} space-mx-1 chip-outlined"`)
+    }
   })
 
-  it('icon and text with medium (default) top spacing', function () {
-    const badge = Chip({
-      style: 'badge',
-      icon: 'repeat',
-      text: 'TEXT',
-      topSpacing: 'medium'
-    }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-md">TEXT<q-icon name="repeat"></q-icon></q-badge>')
-  })
-
-  it('icon and text with small top spacing', function () {
-    const badge = Chip({
-      style: 'badge',
-      icon: 'repeat',
-      text: 'TEXT',
-      topSpacing: 'small'
-    }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-sm">TEXT<q-icon name="repeat"></q-icon></q-badge>')
-  })
-
-  it('icon and text with no top spacing', function () {
-    const badge = Chip({
-      style: 'badge',
-      icon: 'repeat',
-      text: 'TEXT',
-      topSpacing: 'none'
-    }, null)
-    expect(badge).to.eql('<q-badge multi-line class="q-mr-sm q-mb-none q-ml-none q-mt-none">TEXT<q-icon name="repeat"></q-icon></q-badge>')
+  it('ignores topSpacing, which is retired', function () {
+    expect(Chip({ style: 'badge', text: 'TEXT', topSpacing: 'none' }, null)).to.include('class="space-ma-1"')
   })
 })

@@ -65,7 +65,7 @@ describe('colour fills and tints (sc-35040)', function () {
 
   it('Chip uses a tint with the chip outline', () => {
     const html = Chip({ type: 'Chip', text: 'Done', color: 'good' }, null)
-    expect(html).to.include('class="q-mt-md q-mr-sm q-mb-none q-ml-none bg-ok-container chip-outlined"')
+    expect(html).to.include('class="space-ma-1 bg-ok-container chip-outlined"')
   })
 
   it('Badge uses a tint', () => {

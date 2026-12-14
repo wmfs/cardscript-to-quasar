@@ -28,6 +28,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
 - Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/color-reference.js` gives `var(--colour-border, #b1b4b6)`; the host app sets the values. Hints use the `form-hint` class
+- Spacing: use the spacing scale in `lib/utils/spacing-scale.js`, never Quasar `q-p*-*` or `q-m*-*` classes for `spacing`. `spaceClass('py', 'medium')` gives `space-py-4`; the host app sets a `space-{side}-{step}` class for each step (`pa`, `py`, `px`, `ma`, `my`, `mx`, `mt`). Inline styles use `token('space-3')`
 - Tests in `test/`
 
 ## 4. Packages keyed by element type
