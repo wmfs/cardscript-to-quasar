@@ -1,3 +1,9 @@
+## [1.279.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.278.0...v1.279.0) (2026-12-14)
+
+### New Feature(s) :rocket:
+
+* [sc-34749] Map colour names to design tokens on all components ([#494](https://github.com/wmfs/cardscript-to-quasar/issues/494)) ([3195c20](https://github.com/wmfs/cardscript-to-quasar/commit/3195c20b0595cb8ebd9fe2da8c3c4559ebff64f7))
+
 ## [1.278.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.277.0...v1.278.0) (2026-12-14)
 
 ### New Feature(s) :rocket:
