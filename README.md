@@ -65,6 +65,26 @@ const quasarTemplate = cardscriptToQuasar(
 | `imageSourceTemplate` | This is a string-template for use by Cardscript components such as [Jumbotron](https://wmfs.github.io/tymly-website/reference/cardscript/elements/jumbotron.html#backgroundimage) to conjure a full reference to an image. Defaults to `url(statics/${imagePath})`. Note `imagePath` here is the value provided in the Cardscript config for the component (e.g. the value of `backgroundImage` in the case of the Jumbotron).|
 
 
+## Inputs and validation
+
+Every input has the same layout, GOV.UK style: label, hint (`subtitle`), error message, then a bordered input. When a card has inputs, an error summary ("There is a problem") goes at the top, with a link to each field in error.
+
+- **When validation runs:** on submit, and when the user leaves a field they've typed in. A message goes as soon as the answer is valid
+- **The summary** shows after a submit that failed validation, and each line goes as its field is put right
+- **Placeholders:** avoid them. Put guidance in `subtitle`
+- **`width`** on text and number inputs: `postcode`, `10`, `20` or `full` (default)
+
+The host app's component must provide:
+
+| Name | What it is |
+| ---- | ---------- |
+| `v$` | Vuelidate, with the card's rules under `v$.data` |
+| `invalidFields` | Fields that failed the last submit, keyed by id. Empty until then |
+| `fieldErrorMessage(id)` | The message for the field's current error |
+| `focusField(id)` | Scroll to the field and put focus in it |
+
+and these classes: `form-group`, `form-group--error`, `form-label-row`, `form-label`, `form-hint`, `form-error-message`, `input-width-postcode`, `input-width-10`, `input-width-20`, `visually-hidden`, `error-summary`, `error-summary__title` and `error-summary__list`. After a failed submit, focus `#cardscript-error-summary`.
+
 ## Developing a component
 
 Adding or changing an element touches several packages: see [CONTRIBUTING.md](CONTRIBUTING.md) for the steps, the release order and a checklist.
