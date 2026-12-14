@@ -3,7 +3,8 @@
 'use strict'
 const chai = require('chai')
 const expect = chai.expect
-const { colour, token } = require('./../lib/utils/color-reference')
+const { colour } = require('./../lib/utils/color-reference')
+const { token } = require('./../lib/utils/design-tokens')
 const TabSet = require('./../lib/builders/TabSet')
 const Container = require('./../lib/builders/Container')
 const applyTitleLabel = require('./../lib/utils/apply-title-label')
