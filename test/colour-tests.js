@@ -27,7 +27,7 @@ describe('one colour list on design tokens (sc-34749)', function () {
     expect(colour('grey')).to.eql('subtle')
     expect(line('grey')).to.eql('subtle')
     expect(fill('grey')).to.eql({ color: 'neutral', textColor: 'on-neutral' })
-    expect(tint('grey')).to.eql('bg-neutral')
+    expect(tint('grey')).to.eql('bg-neutral-container')
   })
 
   it('old names are aliases', () => {
@@ -121,5 +121,12 @@ describe('components use the colour list (sc-34749)', function () {
     expect(badgeHtml({ color: 'good' })).to.include('bg-ok-container')
     expect(badgeHtml({ colour: 'attention', color: 'good' })).to.include('bg-danger-container')
     expect(badgeHtml({ colour: 'ok', floating: true })).to.include('color="ok" text-color="white"')
+  })
+
+  it('status tags are pills, not square (sc-35342)', () => {
+    expect(badgeHtml({ colour: 'good' })).to.include('status-tag bg-ok-container')
+    expect(badgeHtml({ colour: 'good' })).to.not.include('square')
+    expect(badgeHtml({})).to.include('status-tag bg-neutral-container')
+    expect(badgeHtml({ colour: 'ok', floating: true })).to.not.include('status-tag')
   })
 })
