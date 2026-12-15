@@ -1,3 +1,9 @@
+## [1.281.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.280.0...v1.281.0) (2026-12-15)
+
+### New Feature(s) :rocket:
+
+* [sc-35260] Cardscript host adapter: core actions call a generic host handler, Tymly supplies it ([#497](https://github.com/wmfs/cardscript-to-quasar/issues/497)) ([84ae9c4](https://github.com/wmfs/cardscript-to-quasar/commit/84ae9c427d9a601837a6905fe08f9f92d49d7921))
+
 ## [1.280.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.279.0...v1.280.0) (2026-12-14)
 
 ### New Feature(s) :rocket:
