@@ -60,6 +60,57 @@ describe('Host requests', () => {
     expect(template).to.contain(":form-fields=\"host({ type: 'upload', from: 'Input.FileUpload', id: 'doc', endpoint: { name: 'test_upload_1_0' }, fields: [{name:'uprn',value:`${data.uprn}`}] })\"") // eslint-disable-line no-template-curly-in-string
   })
 
+  it('a date with an endpoint updates the card, then asks the host to fetch', () => {
+    const template = build({ type: 'Input.Date', id: 'd', onSelectionEndpoint: { name: 'test_date_1_0' } })
+    expect(template).to.contain("val => (action('DateTimeEntry', { val, dataPath: 'data.d', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.Date', endpoint: { name: 'test_date_1_0' } }))")
+  })
+
+  it('a date and time with an endpoint updates the card, then asks the host to fetch', () => {
+    const template = build({ type: 'Input.DateTime', id: 'dt', onSelectionEndpoint: { name: 'test_date_1_0' } })
+    expect(template).to.contain("val => (action('DateTimeEntry', { val, dataPath: 'data.dt', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.DateTime', endpoint: { name: 'test_date_1_0' } }))")
+  })
+
+  it('dates without an endpoint do not call the host', () => {
+    const template = build({ type: 'Input.Date', id: 'd' }, { type: 'Input.DateTime', id: 'dt' })
+    expect(template).to.contain("action('DateTimeEntry'")
+    expect(template).to.not.contain('host(')
+  })
+
+  it('a list selection with an endpoint updates the card, then asks the host to fetch', () => {
+    const template = build({ type: 'List', id: 'l', arrayPath: 'data.items', selectionType: 'multi', onSelectionEndpoint: { name: 'test_list_1_0' }, templates: { label: '{{item.name}}' } })
+    expect(template).to.contain("action('ListSelection', { idx, sourcePath: 'data.items', destPath: 'data.l', selectionMax: 0, selectionType: 'multi', rowKey: 'undefined' }), host({ type: 'fetch', from: 'List', endpoint: { name: 'test_list_1_0' } })")
+  })
+
+  it('a list selection without an endpoint does not call the host', () => {
+    const template = build({ type: 'List', id: 'l', arrayPath: 'data.items', selectionType: 'single', templates: { label: '{{item.name}}' } })
+    expect(template).to.contain("action('ListSelection'")
+    expect(template).to.not.contain('host(')
+  })
+
+  it('a markup table row with clickToLaunch asks the host to launch', () => {
+    const template = build({ type: 'MarkupTable', id: 't', arrayPath: 'data.rows', clickToLaunch: true, columns: [{ title: 'A', value: '{{item.a}}' }] })
+    expect(template).to.contain("host({ type: 'launch', from: 'clickToLaunch', mode: 'push', launch: item.launches[0] })")
+  })
+
+  it('a timeline entry with clickToLaunch asks the host to launch', () => {
+    const template = build({ type: 'Timeline', arrayPath: 'data.events', items: [{ type: 'TimelineEntry', title: '{{item.title}}', clickToLaunch: true }] })
+    expect(template).to.contain("host({ type: 'launch', from: 'clickToLaunch', mode: 'push', launch: Array.isArray(item.launches) && item.launches.length ? item.launches[0] : null })")
+  })
+
+  it('an API lookup asks the host to fetch, and for the next page', () => {
+    const template = build({
+      type: 'Input.ApiLookup',
+      id: 'look',
+      endpoint: { name: 'test_lookup_1_0' },
+      ctxPaths: { results: 'results', totalHits: 'totalHits' },
+      showPagination: true,
+      parametersCard: { body: [] },
+      resultsCard: { body: [] }
+    })
+    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
+    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', next: true, id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
+  })
+
   it('no template calls the host app directly', () => {
     const template = build(
       { type: 'Table', arrayPath: 'data.rows', clickToLaunch: true, columns: [{ title: 'A', field: 'a' }] },
