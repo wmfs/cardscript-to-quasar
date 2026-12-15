@@ -55,3 +55,28 @@ describe('Card actions (sc-35216)', function () {
     expect(template).to.not.include('card-actions')
   })
 })
+
+describe('Problem count in the card actions (sc-35216)', function () {
+  const card = {
+    type: 'AdaptiveCard',
+    body: [{ type: 'Input.Text', id: 'name', title: 'Name', isRequired: true }],
+    actions: [{ type: 'Action.Submit', title: 'Save' }]
+  }
+
+  it('puts the problem count before the card\'s actions, shown with the error summary', function () {
+    const { template } = cardscriptToQuasar(card)
+    expect(template).to.match(/<div class="card-actions q-mt-md"><div v-if="invalidFields && [^"]*" class="card-actions__problems">/)
+    expect(template).to.include('href="#cardscript-error-summary"')
+    expect(template).to.include('Go to next')
+    expect(template).to.include('focusField(')
+  })
+
+  it('leaves it out when the card has no inputs to check', function () {
+    const { template } = cardscriptToQuasar({
+      type: 'AdaptiveCard',
+      body: [{ type: 'TextBlock', text: 'Hello' }],
+      actions: [{ type: 'Action.Submit', title: 'Save' }]
+    })
+    expect(template).to.not.include('card-actions__problems')
+  })
+})
