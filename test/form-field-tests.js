@@ -48,10 +48,36 @@ describe('Shared input layout (sc-34877)', function () {
 
   it('labels radios and checkboxes as a group, not one input', function () {
     const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', style: 'expanded', isMultiSelect: true, choices: [] })
-    expect(html).to.include('<span class="form-label">Colour</span>')
+    expect(html).to.include('<span class="form-label" id="cardscript-input-c-label">Colour</span>')
     expect(html).to.not.include('<label class="form-label"')
     expect(html).to.not.include('@blur')
     expect(html.indexOf('Select all that apply.')).to.be.below(html.indexOf('form-error-message'))
+  })
+
+  it('names radio and checkbox groups for screen readers, with the hint and error on the group', function () {
+    const radios = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', subtitle: 'Pick one', style: 'expanded', choices: [] })
+    expect(radios).to.include('<span class="form-label" id="cardscript-input-c-label">Colour</span>')
+    expect(radios).to.include('<q-field class="choice-group" role="radiogroup" aria-labelledby="cardscript-input-c-label"')
+    expect(radios).to.match(/<q-field [^>]*:aria-invalid=/)
+    expect(radios).to.match(/<q-field [^>]*:aria-describedby=/)
+    expect(radios).to.not.match(/<q-radio [^>]*aria-/)
+
+    const checkboxes = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', isMultiSelect: true, choices: [] })
+    expect(checkboxes).to.include('role="group" aria-labelledby="cardscript-input-c-label"')
+  })
+
+  it('keeps single-line text as an input, so Enter does not add new lines', function () {
+    const html = build({ type: 'Input.Text', id: 'name', title: 'Name' })
+    expect(html).to.not.include('autogrow')
+    expect(html).to.not.include('type="textarea"')
+    expect(html).to.not.include('input-multiline')
+  })
+
+  it('makes isMultiline a textarea that grows as you type', function () {
+    const html = build({ type: 'Input.Text', id: 'notes', title: 'Notes', isMultiline: true, width: 20 })
+    expect(html).to.include('type="textarea"')
+    expect(html).to.include(' autogrow ')
+    expect(html).to.include('class="input-multiline input-width-20"')
   })
 
   it('keeps the GDS date layout until sc-34894', function () {
@@ -70,6 +96,15 @@ describe('Error summary (sc-34877)', function () {
     expect(html).to.include('There is a problem')
     expect(html).to.include('[{&quot;id&quot;:&quot;name&quot;,&quot;prefix&quot;:&quot;Name: &quot;},{&quot;id&quot;:&quot;age&quot;,&quot;prefix&quot;:&quot;How old are you? &quot;}]')
     expect(html).to.include('@click.prevent="focusField(f.id)"')
+  })
+
+  it('lists inputs behind showWhen, but only shows them when they are in error', function () {
+    const html = card([
+      { type: 'Input.Text', id: 'a', title: 'A' },
+      { type: 'Input.Text', id: 'b', title: 'B', showWhen: 'data.a === \'YES\'' }
+    ])
+    expect(html).to.include('{&quot;id&quot;:&quot;b&quot;,&quot;prefix&quot;:&quot;B: &quot;}')
+    expect(html).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
   })
 
   it('only shows after a failed submit', function () {
