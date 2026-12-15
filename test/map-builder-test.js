@@ -120,7 +120,7 @@ describe('Input.Map builder', () => {
     expect(quasar).to.have.string(':color="m.color || \'#1d70b8\'"')
     expect(quasar).to.have.string('shape="pin"')
     expect(quasar).to.have.string(':popupActionLabel="Array.isArray(m.launches) && m.launches.length ? \'View incident\' : null"')
-    expect(quasar).to.have.string('@popupAction="start(\'pushCard\', m.launches[0].stateMachineName, m.launches[0].input, m.launches[0].title)"')
+    expect(quasar).to.have.string('@popupAction="host({ type: \'launch\', from: \'clickToLaunch\', mode: \'push\', launch: m.launches[0] })"')
   })
 
   it('a selected marker', () => {

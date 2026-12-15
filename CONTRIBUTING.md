@@ -25,6 +25,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 
 - Builder in `lib/builders/<Type>.js`, registered in `lib/builders/index.js`
 - Use `ComponentBuilder` and the shared helpers in `lib/utils`: `applyElementLayout` (spacing and separator, only when set), `applyComponentId`, `applyTitleLabel`, `applyTooltip`. `showWhen` is handled by `ComponentBuilder`
+- Inputs: `applyFormField` (label, hint, error message) and `applyInputAttributes` (border, width, ARIA, validation on blur) from `lib/utils/apply-form-field.js`, instead of `applyTitleLabel`. Don't use Quasar's `error-message`: see [Inputs and validation](README.md#inputs-and-validation)
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
 - Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/design-tokens.js` gives `var(--colour-border, #b1b4b6)`; the host app sets the values. Hints use the `form-hint` class
@@ -49,7 +50,8 @@ Only where your element needs it. Several of these keep their own list of contai
 ## 5. Host app
 
 - Register any new Vue component the builder outputs
-- New action: handle its event
+- New action that stays in the card (tabs, selection, card lists): emit an event with `action(...)` and handle it
+- Anything that needs the host's backend (opening something, fetching data, uploading): `hostRequest` from `lib/utils/host-request.js`. Never call the backend directly. Add the request to "Host" in cardscript-schema's README
 
 ## 6. Backend
 
