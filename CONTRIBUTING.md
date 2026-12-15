@@ -25,6 +25,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 
 - Builder in `lib/builders/<Type>.js`, registered in `lib/builders/index.js`
 - Use `ComponentBuilder` and the shared helpers in `lib/utils`: `applyElementLayout` (spacing and separator, only when set), `applyComponentId`, `applyTitleLabel`, `applyTooltip`. `showWhen` is handled by `ComponentBuilder`
+- Inputs: `applyFormField` (label, hint, error message) and `applyInputAttributes` (border, width, ARIA, validation on blur) from `lib/utils/apply-form-field.js`, instead of `applyTitleLabel`. Don't use Quasar's `error-message`: see [Inputs and validation](README.md#inputs-and-validation)
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
 - Colours, borders and hints: use design tokens, never hex values. `token('colour-border')` from `lib/utils/design-tokens.js` gives `var(--colour-border, #b1b4b6)`; the host app sets the values. Hints use the `form-hint` class
