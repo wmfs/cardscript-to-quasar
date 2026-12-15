@@ -20,7 +20,7 @@ describe('Shared input layout (sc-34877)', function () {
     expect(html).to.include(':class="{ \'form-group--error\': (v$.data.name ? v$.data.name.$error : false) }"')
     expect(html).to.include('<label class="form-label" for="cardscript-input-name">Full name</label>')
     expect(html).to.include('id="cardscript-input-name-hint"')
-    expect(html).to.include('{{ fieldErrorMessage(\'name\') }}')
+    expect(html).to.include('{{ fieldErrorMessage(\'name\', { title: "Full name", ask: \'enter\' }) }}')
     expect(html).to.include(' outlined hide-bottom-space ')
     expect(html).to.include('for="cardscript-input-name"')
     expect(html).to.include(':aria-describedby="(v$.data.name ? v$.data.name.$error : false) ? \'cardscript-input-name-hint cardscript-input-name-error\' : \'cardscript-input-name-hint\'"')
@@ -80,6 +80,18 @@ describe('Shared input layout (sc-34877)', function () {
     expect(html).to.include('class="input-multiline input-width-20"')
   })
 
+  it('tells the error message what the user has to do', function () {
+    expect(build({ type: 'Input.ChoiceSet', id: 'c', title: 'Message type', choices: [] })).to.include('{{ fieldErrorMessage(\'c\', { title: "Message type", ask: \'select\' }) }}')
+    expect(build({ type: 'Input.Number', id: 'n', title: 'Age' })).to.include('ask: \'enter\'')
+  })
+
+  it('keeps titles safe inside the error message', function () {
+    const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>{{ x }}</b> & "quotes"' })
+    const message = html.match(/\{\{ fieldErrorMessage\((.*)\) \}\}/)[1]
+    expect(message).to.not.match(/[<>&]|\{\{|\}\}/)
+    expect(message).to.include('\\u003cb\\u003e')
+  })
+
   it('keeps the GDS date layout until sc-34894', function () {
     expect(build({ type: 'Input.Date', id: 'd', theme: 'GDS' })).to.not.include('form-group')
   })
@@ -94,7 +106,8 @@ describe('Error summary (sc-34877)', function () {
     ])
     expect(html.indexOf('id="cardscript-error-summary"')).to.be.below(html.indexOf('CARDSCRIPT_name'))
     expect(html).to.include('There is a problem')
-    expect(html).to.include('[{&quot;id&quot;:&quot;name&quot;,&quot;prefix&quot;:&quot;Name: &quot;},{&quot;id&quot;:&quot;age&quot;,&quot;prefix&quot;:&quot;How old are you? &quot;}]')
+    expect(html).to.include('[{&quot;id&quot;:&quot;name&quot;,&quot;title&quot;:&quot;Name&quot;,&quot;ask&quot;:&quot;enter&quot;,&quot;prefix&quot;:&quot;&quot;},{&quot;id&quot;:&quot;age&quot;,&quot;title&quot;:&quot;How old are you?&quot;,&quot;ask&quot;:&quot;enter&quot;,&quot;prefix&quot;:&quot;How old are you? &quot;}]')
+    expect(html).to.include('{{ f.prefix }}{{ fieldErrorMessage(f.id, f) }}')
     expect(html).to.include('@click.prevent="focusField(f.id)"')
   })
 
@@ -103,7 +116,7 @@ describe('Error summary (sc-34877)', function () {
       { type: 'Input.Text', id: 'a', title: 'A' },
       { type: 'Input.Text', id: 'b', title: 'B', showWhen: 'data.a === \'YES\'' }
     ])
-    expect(html).to.include('{&quot;id&quot;:&quot;b&quot;,&quot;prefix&quot;:&quot;B: &quot;}')
+    expect(html).to.include('{&quot;id&quot;:&quot;b&quot;,&quot;title&quot;:&quot;B&quot;,&quot;ask&quot;:&quot;enter&quot;,&quot;prefix&quot;:&quot;&quot;}')
     expect(html).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
   })
 
