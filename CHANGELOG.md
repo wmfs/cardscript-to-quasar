@@ -1,3 +1,9 @@
+## [1.284.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.283.0...v1.284.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35216] Scroll buttons: replace the floating up/down buttons on every card with a small "Back to top" ([#496](https://github.com/wmfs/cardscript-to-quasar/issues/496)) ([e090811](https://github.com/wmfs/cardscript-to-quasar/commit/e0908118991b1d2e5e444f37602fb52ee4a83fc4))
+
 ## [1.283.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.282.0...v1.283.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
