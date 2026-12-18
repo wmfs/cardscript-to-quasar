@@ -89,7 +89,7 @@ describe('Shared input layout (sc-34877)', function () {
     const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>{{ x }}</b> & "quotes"' })
     const message = html.match(/\{\{ fieldErrorMessage\((.*)\) \}\}/)[1]
     expect(message).to.not.match(/[<>&]|\{\{|\}\}/)
-    expect(message).to.include('\\u003cb\\u003e')
+    expect(message).to.include('"Odd \\u007b\\u007b x \\u007d\\u007d \\u0026 \\"quotes\\""')
   })
 
   it('keeps the GDS date layout until sc-34894', function () {
@@ -122,6 +122,15 @@ describe('Error summary (sc-34877)', function () {
 
   it('only shows after a failed submit', function () {
     expect(card([{ type: 'Input.Text', id: 'a' }])).to.include('v-if="invalidFields && Object.keys(invalidFields).length > 0 &&')
+  })
+
+  it('uses the first line of an HTML title, as plain text, for messages', function () {
+    const title = '9(1&2) Has the person displayed fire safety instructions?<br /> This should include:<br><ul><li>The evacuation strategy,</li></ul>'
+    const html = card([{ type: 'Input.ChoiceSet', id: 'q', title, choices: [{ title: 'Yes', value: 'YES' }] }])
+    expect(html).to.include('&quot;title&quot;:&quot;9(1&amp;2) Has the person displayed fire safety instructions?&quot;')
+    expect(html).to.include('&quot;prefix&quot;:&quot;9(1&amp;2) Has the person displayed fire safety instructions? &quot;')
+    expect(html).to.include('fieldErrorMessage(\'q\', { title: "9(1\\u00262) Has the person displayed fire safety instructions?", ask: \'select\' })')
+    expect(html).to.not.include('&lt;br')
   })
 
   it('is left out of cards with no inputs', function () {
