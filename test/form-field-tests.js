@@ -171,3 +171,37 @@ describe('Error summary (sc-34877)', function () {
     expect(card([{ type: 'TextBlock', text: 'Hello' }])).to.not.include('error-summary')
   })
 })
+
+describe('Input tag beside the label (sc-35359)', function () {
+  const tag = { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.c' }
+
+  it('puts the tag in the label row, after the label, styled as a Chip', function () {
+    const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], tag })
+    const row = html.slice(html.indexOf('class="form-label-row"'), html.indexOf('class="form-error-message"'))
+    expect(row.indexOf('Occupants')).to.be.below(row.indexOf('Missing risk factor'))
+    expect(row).to.include('<template v-if="!data.c"><q-chip')
+    expect(row).to.include('icon="warning"')
+    expect(row).to.include(build({ type: 'Chip', ...tag }).replace(/class="[^"]*"/, m => m))
+  })
+
+  it('works on every input that uses the shared layout', function () {
+    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
+      const html = build({ type, id: 'a', title: 'A', choices: [], tag })
+      expect(html, type).to.include('Missing risk factor')
+      expect(html.indexOf('form-label-row'), type).to.be.below(html.indexOf('Missing risk factor'))
+    }
+  })
+
+  it('shows the label row for a tag on an input with no title', function () {
+    expect(build({ type: 'Input.Text', id: 'a', tag: { text: 'New' } })).to.include('class="form-label-row"')
+  })
+
+  it('ignores spacing and type on a tag', function () {
+    const html = build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New', spacing: 'large', type: 'Something' } })
+    expect(html).to.equal(build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New' } }))
+  })
+
+  it('leaves inputs without a tag as they were', function () {
+    expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('q-chip')
+  })
+})
