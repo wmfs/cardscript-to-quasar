@@ -1,3 +1,9 @@
+## [1.287.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.286.0...v1.287.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35369] Input.Address: match the shared input layout (panel, title, spacing, 44px inputs, error summary) ([#501](https://github.com/wmfs/cardscript-to-quasar/issues/501)) ([9253bca](https://github.com/wmfs/cardscript-to-quasar/commit/9253bca6327efeaedf1202cbb138797af9f1b9fb))
+
 ## [1.286.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.285.0...v1.286.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
