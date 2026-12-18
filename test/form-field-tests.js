@@ -175,13 +175,14 @@ describe('Error summary (sc-34877)', function () {
 describe('Input tag beside the label (sc-35359)', function () {
   const tag = { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.c' }
 
-  it('puts the tag in the label row, after the label, styled as a Chip', function () {
+  it('puts the tag inside the label, after the text, styled as a Chip', function () {
     const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], tag })
-    const row = html.slice(html.indexOf('class="form-label-row"'), html.indexOf('class="form-error-message"'))
-    expect(row.indexOf('Occupants')).to.be.below(row.indexOf('Missing risk factor'))
-    expect(row).to.include('<template v-if="!data.c"><q-chip')
-    expect(row).to.include('icon="warning"')
-    expect(row).to.include(build({ type: 'Chip', ...tag }))
+    expect(html).to.include(`<span class="form-label" id="cardscript-input-c-label">Occupants ${builders.Chip.conversionFunction(tag, { flush: true })}</span>`)
+    expect(html).to.include('<template v-if="!data.c"><q-chip class="space-my-1 space-mx-0 status-tag')
+    expect(html).to.include('icon="warning"')
+
+    const text = build({ type: 'Input.Text', id: 'a', title: 'Name', tag })
+    expect(text).to.include(`<label class="form-label" for="cardscript-input-a">Name ${builders.Chip.conversionFunction(tag, { flush: true })}</label>`)
   })
 
   it('works on every input that uses the shared layout', function () {
@@ -199,6 +200,11 @@ describe('Input tag beside the label (sc-35359)', function () {
   it('ignores spacing and type on a tag', function () {
     const html = build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New', spacing: 'large', type: 'Something' } })
     expect(html).to.equal(build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New' } }))
+  })
+
+  it('leaves a Chip on its own with space either side', function () {
+    expect(build({ type: 'Chip', text: 'New' })).to.include('class="space-ma-1 status-tag')
+    expect(build({ type: 'Chip', text: 'New', spacing: 'large' })).to.include('class="space-my-6 space-mx-1 status-tag')
   })
 
   it('leaves inputs without a tag as they were', function () {
