@@ -181,7 +181,7 @@ describe('Input tag beside the label (sc-35359)', function () {
     expect(row.indexOf('Occupants')).to.be.below(row.indexOf('Missing risk factor'))
     expect(row).to.include('<template v-if="!data.c"><q-chip')
     expect(row).to.include('icon="warning"')
-    expect(row).to.include(build({ type: 'Chip', ...tag }).replace(/class="[^"]*"/, m => m))
+    expect(row).to.include(build({ type: 'Chip', ...tag }))
   })
 
   it('works on every input that uses the shared layout', function () {
