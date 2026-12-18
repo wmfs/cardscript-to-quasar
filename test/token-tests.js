@@ -81,11 +81,13 @@ describe('colour fills and tints (sc-35040)', function () {
     expect(html).to.not.include('text-color')
   })
 
-  it('standard buttons are neutral with dark text', () => {
-    const html = Action({ type: 'Action.Cancel', title: 'Back' }, {}) + Action({ type: 'Action.Submit', title: 'Go', color: 'standard' }, {})
-    expect(html).to.not.include('color="light"')
-    expect(html).to.not.include('color="grey-5"')
-    expect(html.match(/color="neutral" text-color="on-neutral"/g)).to.have.length(2)
+  it('Back and Cancel are outlined secondary buttons; color standard is a neutral fill with dark text', () => {
+    const back = Action({ type: 'Action.Cancel', title: 'Back' }, {})
+    expect(back).to.include('outline color="brand"')
+    expect(back).to.include('action-btn--secondary')
+    const grey = Action({ type: 'Action.Submit', title: 'Go', color: 'standard' }, {})
+    expect(grey).to.include('color="neutral" text-color="on-neutral"')
+    expect(back + grey).to.not.match(/color="(light|grey-5)"/)
   })
 })
 
