@@ -55,7 +55,7 @@ describe('colour fills and tints (sc-35040)', function () {
   it('light and standard are one neutral with dark text', () => {
     expect(fill('light')).to.eql({ color: 'neutral', textColor: 'on-neutral' })
     expect(fill('standard')).to.eql({ color: 'neutral', textColor: 'on-neutral' })
-    expect(tint('light')).to.eql('bg-neutral')
+    expect(tint('light')).to.eql('bg-neutral-container')
   })
 
   it('Container uses a tint, not a solid fill with white text', () => {
@@ -64,14 +64,20 @@ describe('colour fills and tints (sc-35040)', function () {
     expect(html).to.not.include('text-white')
   })
 
-  it('Chip uses a tint with the chip outline', () => {
+  it('Chip is a status tag with a tint, not an outlined chip (sc-35342)', () => {
     const html = Chip({ type: 'Chip', text: 'Done', color: 'good' }, null)
-    expect(html).to.include('class="space-ma-1 bg-ok-container chip-outlined"')
+    expect(html).to.include('class="space-ma-1 status-tag bg-ok-container"')
+    expect(html).to.not.include('chip-outlined')
   })
 
-  it('Badge uses a tint', () => {
+  it('Chip with no colour is a neutral status tag', () => {
+    const html = Chip({ type: 'Chip', text: 'Draft' }, null)
+    expect(html).to.include('status-tag bg-neutral-container')
+  })
+
+  it('Badge is a status tag with a tint', () => {
     const html = Chip({ type: 'Chip', style: 'badge', text: 'Light', color: 'light' }, null)
-    expect(html).to.include('bg-neutral')
+    expect(html).to.include('status-tag bg-neutral-container')
     expect(html).to.not.include('text-color')
   })
 
