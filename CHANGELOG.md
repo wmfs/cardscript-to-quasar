@@ -1,3 +1,9 @@
+## [1.283.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.282.0...v1.283.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-34877] Shared input style, validation messages and error summary for all inputs ([#504](https://github.com/wmfs/cardscript-to-quasar/issues/504)) ([2d331a4](https://github.com/wmfs/cardscript-to-quasar/commit/2d331a4ad47a41ae5d10f85baa682f0b758b4095))
+
 ## [1.282.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.281.0...v1.282.0) (2026-12-15)
 
 ### New Feature(s) :rocket:
