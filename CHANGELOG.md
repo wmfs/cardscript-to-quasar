@@ -1,3 +1,9 @@
+## [1.285.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.284.0...v1.285.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35342] Status tags use one pill style with same-hue tints ([#500](https://github.com/wmfs/cardscript-to-quasar/issues/500)) ([55dcd3f](https://github.com/wmfs/cardscript-to-quasar/commit/55dcd3fc6a98e6edee935f53843c96d5f7a1c977))
+
 ## [1.284.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.283.0...v1.284.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
