@@ -1,3 +1,27 @@
+## [1.286.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.285.0...v1.286.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35359] Input tag: status tag beside an input's label  ([#506](https://github.com/wmfs/cardscript-to-quasar/issues/506)) ([b386b2a](https://github.com/wmfs/cardscript-to-quasar/commit/b386b2a170577592448947b9e87cac8a6314685e))
+
+## [1.285.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.284.0...v1.285.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35342] Status tags use one pill style with same-hue tints ([#500](https://github.com/wmfs/cardscript-to-quasar/issues/500)) ([55dcd3f](https://github.com/wmfs/cardscript-to-quasar/commit/55dcd3fc6a98e6edee935f53843c96d5f7a1c977))
+
+## [1.284.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.283.0...v1.284.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35216] Scroll buttons: replace the floating up/down buttons on every card with a small "Back to top" ([#496](https://github.com/wmfs/cardscript-to-quasar/issues/496)) ([e090811](https://github.com/wmfs/cardscript-to-quasar/commit/e0908118991b1d2e5e444f37602fb52ee4a83fc4))
+
+## [1.283.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.282.0...v1.283.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-34877] Shared input style, validation messages and error summary for all inputs ([#504](https://github.com/wmfs/cardscript-to-quasar/issues/504)) ([2d331a4](https://github.com/wmfs/cardscript-to-quasar/commit/2d331a4ad47a41ae5d10f85baa682f0b758b4095))
+
 ## [1.282.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.281.0...v1.282.0) (2026-12-15)
 
 ### New Feature(s) :rocket:

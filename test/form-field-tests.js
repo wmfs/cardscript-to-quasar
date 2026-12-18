@@ -41,7 +41,7 @@ describe('Shared input layout (sc-34877)', function () {
 
   it('sets a width', function () {
     expect(build({ type: 'Input.Text', id: 'pc', width: 'postcode' })).to.include('class="input-width-postcode"')
-    expect(build({ type: 'Input.Number', id: 'n', width: 10 })).to.include('input-width-10')
+    expect(build({ type: 'Input.Number', id: 'n', width: '10' })).to.include('input-width-10')
     expect(build({ type: 'Input.Text', id: 'a', width: 'full' })).to.not.include('input-width')
     expect(build({ type: 'Input.Text', id: 'a', width: 'huge' })).to.not.include('input-width')
   })
@@ -89,7 +89,23 @@ describe('Shared input layout (sc-34877)', function () {
     const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>{{ x }}</b> & "quotes"' })
     const message = html.match(/\{\{ fieldErrorMessage\((.*)\) \}\}/)[1]
     expect(message).to.not.match(/[<>&]|\{\{|\}\}/)
-    expect(message).to.include('\\u003cb\\u003e')
+    expect(message).to.include('"Odd \\u007b\\u007b x \\u007d\\u007d \\u0026 \\"quotes\\""')
+  })
+
+  it('gives Date and DateTime a focusable, labelled control', function () {
+    for (const type of ['Input.Date', 'Input.DateTime']) {
+      const html = build({ type, id: 'd', title: 'Visit date' })
+      expect(html).to.include('<span class="form-label" id="cardscript-input-d-label">Visit date</span>')
+      expect(html).to.include('<template v-slot:control><div id="cardscript-input-d" class="self-center full-width no-outline" tabindex="0" role="textbox" aria-readonly="true" aria-labelledby="cardscript-input-d-label"')
+      expect(html).to.not.include('for="cardscript-input-d"')
+    }
+  })
+
+  it('names an untitled Date or DateTime with aria-label, not a missing label', function () {
+    const date = build({ type: 'Input.Date', id: 'd' })
+    expect(date).to.include('aria-label="Date"')
+    expect(date).to.not.include('aria-labelledby')
+    expect(build({ type: 'Input.DateTime', id: 'd' })).to.include('aria-label="Date and time"')
   })
 
   it('keeps the GDS date layout until sc-34894', function () {
@@ -117,14 +133,92 @@ describe('Error summary (sc-34877)', function () {
       { type: 'Input.Text', id: 'b', title: 'B', showWhen: 'data.a === \'YES\'' }
     ])
     expect(html).to.include('{&quot;id&quot;:&quot;b&quot;,&quot;title&quot;:&quot;B&quot;,&quot;ask&quot;:&quot;enter&quot;,&quot;prefix&quot;:&quot;&quot;}')
-    expect(html).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
+    expect(html).to.include('<li v-if="({ &quot;b&quot;: !!((data.a === \'YES\')) })[f.id] !== false && v$.data[f.id] && v$.data[f.id].$error">')
+  })
+
+  it('only lists a field while it and its containers are shown', function () {
+    const html = card([
+      { type: 'Container', showWhen: 'data.x', items: [{ type: 'Input.Text', id: 'c', title: 'C', showWhen: 'data.y > 1' }] },
+      { type: 'Input.Text', id: 'd', title: 'D' }
+    ])
+    expect(html).to.include('({ &quot;c&quot;: !!((data.x) &amp;&amp; (data.y > 1)) })[f.id] !== false && ')
+    expect(html).to.not.include('&quot;d&quot;: !!')
+  })
+
+  it('has no shown check when no field is behind showWhen', function () {
+    expect(card([{ type: 'Input.Text', id: 'a', title: 'A' }])).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
   })
 
   it('only shows after a failed submit', function () {
     expect(card([{ type: 'Input.Text', id: 'a' }])).to.include('v-if="invalidFields && Object.keys(invalidFields).length > 0 &&')
   })
 
+  it('uses the first line of an HTML title, as plain text, for messages', function () {
+    const title = '9(1&2) Has the person displayed fire safety instructions?<br /> This should include:<br><ul><li>The evacuation strategy,</li></ul>'
+    const html = card([{ type: 'Input.ChoiceSet', id: 'q', title, choices: [{ title: 'Yes', value: 'YES' }] }])
+    expect(html).to.include('&quot;title&quot;:&quot;9(1&amp;2) Has the person displayed fire safety instructions?&quot;')
+    expect(html).to.include('&quot;prefix&quot;:&quot;9(1&amp;2) Has the person displayed fire safety instructions? &quot;')
+    expect(html).to.include('fieldErrorMessage(\'q\', { title: "9(1\\u00262) Has the person displayed fire safety instructions?", ask: \'select\' })')
+    expect(html).to.not.include('&lt;br')
+  })
+
+  it('keeps a plain < or > in a title', function () {
+    const html = card([{ type: 'Input.Number', id: 'n', title: 'Is it < 5 and > 2?' }])
+    expect(html).to.include('&quot;title&quot;:&quot;Is it &lt; 5 and > 2?&quot;')
+  })
+
   it('is left out of cards with no inputs', function () {
     expect(card([{ type: 'TextBlock', text: 'Hello' }])).to.not.include('error-summary')
+  })
+})
+
+describe('Input tag beside the label (sc-35359)', function () {
+  const tag = { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.c' }
+
+  it('puts the tag inside the label, after the text, styled as a Chip', function () {
+    const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], tag })
+    expect(html).to.include(`<span class="form-label" id="cardscript-input-c-label">Occupants ${builders.Chip.conversionFunction(tag, { flush: true })}</span>`)
+    expect(html).to.include('<template v-if="!data.c"><q-chip class="space-my-1 space-mx-0 status-tag')
+    expect(html).to.include('icon="warning"')
+
+    const text = build({ type: 'Input.Text', id: 'a', title: 'Name', tag })
+    expect(text).to.include(`<label class="form-label" for="cardscript-input-a">Name ${builders.Chip.conversionFunction(tag, { flush: true })}</label>`)
+  })
+
+  it('works on every input that uses the shared layout', function () {
+    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
+      const html = build({ type, id: 'a', title: 'A', choices: [], tag })
+      expect(html, type).to.include('Missing risk factor')
+      expect(html.indexOf('form-label-row'), type).to.be.below(html.indexOf('Missing risk factor'))
+    }
+  })
+
+  it('shows the label row for a tag on an input with no title', function () {
+    expect(build({ type: 'Input.Text', id: 'a', tag: { text: 'New' } })).to.include('class="form-label-row"')
+  })
+
+  it('ignores spacing and type on a tag', function () {
+    const html = build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New', spacing: 'large', type: 'Something' } })
+    expect(html).to.equal(build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New' } }))
+  })
+
+  it('has no empty label row for a tag with no text', function () {
+    expect(build({ type: 'Input.Text', id: 'a', tag: { color: 'warning' } })).to.not.include('form-label-row')
+  })
+
+  it('hides the tag with its input', function () {
+    const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], showWhen: "data.fsec === 'SCHOOL'", tag })
+    expect(html.startsWith('<template v-if="data.fsec === \'SCHOOL\'">')).to.equal(true)
+    expect(html.endsWith('</template>')).to.equal(true)
+    expect(html).to.include('Missing risk factor')
+  })
+
+  it('leaves a Chip on its own with space either side', function () {
+    expect(build({ type: 'Chip', text: 'New' })).to.include('class="space-ma-1 status-tag')
+    expect(build({ type: 'Chip', text: 'New', spacing: 'large' })).to.include('class="space-my-6 space-mx-1 status-tag')
+  })
+
+  it('leaves inputs without a tag as they were', function () {
+    expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('q-chip')
   })
 })
