@@ -72,13 +72,13 @@ describe('Problem count in the card actions (sc-35216)', function () {
     expect(template).to.include('focusField(')
   })
 
-  it('escapes quotes in field ids, so they cannot break the template', function () {
+  it('escapes quotes, & and < in field ids, so they cannot break the template', function () {
     const { template } = cardscriptToQuasar({
       type: 'AdaptiveCard',
-      body: [{ type: 'Input.Text', id: 'o\'k"x', title: 'Name', isRequired: true }],
+      body: [{ type: 'Input.Text', id: 'o\'k"x&y<z', title: 'Name', isRequired: true }],
       actions: [{ type: 'Action.Submit', title: 'Save' }]
     })
-    expect(template).to.include("['o\\'k&quot;x']")
+    expect(template).to.include("['o\\'k&quot;x&amp;y&lt;z']")
   })
 
   it('leaves it out when the card has no inputs to check', function () {
