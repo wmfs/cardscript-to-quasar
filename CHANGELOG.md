@@ -1,3 +1,9 @@
+## [1.286.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.285.0...v1.286.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35359] Input tag: status tag beside an input's label  ([#506](https://github.com/wmfs/cardscript-to-quasar/issues/506)) ([b386b2a](https://github.com/wmfs/cardscript-to-quasar/commit/b386b2a170577592448947b9e87cac8a6314685e))
+
 ## [1.285.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.284.0...v1.285.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
