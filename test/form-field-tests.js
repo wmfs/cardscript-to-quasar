@@ -202,6 +202,17 @@ describe('Input tag beside the label (sc-35359)', function () {
     expect(html).to.equal(build({ type: 'Input.Text', id: 'a', title: 'A', tag: { text: 'New' } }))
   })
 
+  it('has no empty label row for a tag with no text', function () {
+    expect(build({ type: 'Input.Text', id: 'a', tag: { color: 'warning' } })).to.not.include('form-label-row')
+  })
+
+  it('hides the tag with its input', function () {
+    const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], showWhen: "data.fsec === 'SCHOOL'", tag })
+    expect(html.startsWith('<template v-if="data.fsec === \'SCHOOL\'">')).to.equal(true)
+    expect(html.endsWith('</template>')).to.equal(true)
+    expect(html).to.include('Missing risk factor')
+  })
+
   it('leaves a Chip on its own with space either side', function () {
     expect(build({ type: 'Chip', text: 'New' })).to.include('class="space-ma-1 status-tag')
     expect(build({ type: 'Chip', text: 'New', spacing: 'large' })).to.include('class="space-my-6 space-mx-1 status-tag')
