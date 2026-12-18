@@ -65,10 +65,20 @@ describe('Problem count in the card actions (sc-35216)', function () {
 
   it('puts the problem count before the card\'s actions, shown with the error summary', function () {
     const { template } = cardscriptToQuasar(card)
-    expect(template).to.match(/<div class="card-actions q-mt-md"><div v-if="invalidFields && [^"]*" class="card-actions__problems">/)
+    expect(template).to.match(/<div class="card-actions q-mt-md"><template v-for="problems in \[[^"]*\]" :key="'problems'"><div v-if="invalidFields && [^"]*" class="card-actions__problems">/)
+    expect(template).to.include('focusField(problems[0])')
     expect(template).to.include('href="#cardscript-error-summary"')
     expect(template).to.include('Go to next')
     expect(template).to.include('focusField(')
+  })
+
+  it('escapes quotes in field ids, so they cannot break the template', function () {
+    const { template } = cardscriptToQuasar({
+      type: 'AdaptiveCard',
+      body: [{ type: 'Input.Text', id: 'o\'k"x', title: 'Name', isRequired: true }],
+      actions: [{ type: 'Action.Submit', title: 'Save' }]
+    })
+    expect(template).to.include("['o\\'k&quot;x']")
   })
 
   it('leaves it out when the card has no inputs to check', function () {
