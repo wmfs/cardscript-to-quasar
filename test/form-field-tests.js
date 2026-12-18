@@ -41,7 +41,7 @@ describe('Shared input layout (sc-34877)', function () {
 
   it('sets a width', function () {
     expect(build({ type: 'Input.Text', id: 'pc', width: 'postcode' })).to.include('class="input-width-postcode"')
-    expect(build({ type: 'Input.Number', id: 'n', width: 10 })).to.include('input-width-10')
+    expect(build({ type: 'Input.Number', id: 'n', width: '10' })).to.include('input-width-10')
     expect(build({ type: 'Input.Text', id: 'a', width: 'full' })).to.not.include('input-width')
     expect(build({ type: 'Input.Text', id: 'a', width: 'huge' })).to.not.include('input-width')
   })
@@ -92,6 +92,15 @@ describe('Shared input layout (sc-34877)', function () {
     expect(message).to.include('"Odd \\u007b\\u007b x \\u007d\\u007d \\u0026 \\"quotes\\""')
   })
 
+  it('gives Date and DateTime a focusable, labelled control', function () {
+    for (const type of ['Input.Date', 'Input.DateTime']) {
+      const html = build({ type, id: 'd', title: 'Visit date' })
+      expect(html).to.include('<span class="form-label" id="cardscript-input-d-label">Visit date</span>')
+      expect(html).to.include('<template v-slot:control><div id="cardscript-input-d" class="self-center full-width no-outline" tabindex="0" role="textbox" aria-readonly="true" aria-labelledby="cardscript-input-d-label"')
+      expect(html).to.not.include('for="cardscript-input-d"')
+    }
+  })
+
   it('keeps the GDS date layout until sc-34894', function () {
     expect(build({ type: 'Input.Date', id: 'd', theme: 'GDS' })).to.not.include('form-group')
   })
@@ -117,7 +126,20 @@ describe('Error summary (sc-34877)', function () {
       { type: 'Input.Text', id: 'b', title: 'B', showWhen: 'data.a === \'YES\'' }
     ])
     expect(html).to.include('{&quot;id&quot;:&quot;b&quot;,&quot;title&quot;:&quot;B&quot;,&quot;ask&quot;:&quot;enter&quot;,&quot;prefix&quot;:&quot;&quot;}')
-    expect(html).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
+    expect(html).to.include('<li v-if="({ &quot;b&quot;: !!((data.a === \'YES\')) })[f.id] !== false && v$.data[f.id] && v$.data[f.id].$error">')
+  })
+
+  it('only lists a field while it and its containers are shown', function () {
+    const html = card([
+      { type: 'Container', showWhen: 'data.x', items: [{ type: 'Input.Text', id: 'c', title: 'C', showWhen: 'data.y > 1' }] },
+      { type: 'Input.Text', id: 'd', title: 'D' }
+    ])
+    expect(html).to.include('({ &quot;c&quot;: !!((data.x) &amp;&amp; (data.y > 1)) })[f.id] !== false && ')
+    expect(html).to.not.include('&quot;d&quot;: !!')
+  })
+
+  it('has no shown check when no field is behind showWhen', function () {
+    expect(card([{ type: 'Input.Text', id: 'a', title: 'A' }])).to.include('<li v-if="v$.data[f.id] && v$.data[f.id].$error">')
   })
 
   it('only shows after a failed submit', function () {
