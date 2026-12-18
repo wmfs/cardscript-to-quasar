@@ -101,6 +101,13 @@ describe('Shared input layout (sc-34877)', function () {
     }
   })
 
+  it('names an untitled Date or DateTime with aria-label, not a missing label', function () {
+    const date = build({ type: 'Input.Date', id: 'd' })
+    expect(date).to.include('aria-label="Date"')
+    expect(date).to.not.include('aria-labelledby')
+    expect(build({ type: 'Input.DateTime', id: 'd' })).to.include('aria-label="Date and time"')
+  })
+
   it('keeps the GDS date layout until sc-34894', function () {
     expect(build({ type: 'Input.Date', id: 'd', theme: 'GDS' })).to.not.include('form-group')
   })
@@ -153,6 +160,11 @@ describe('Error summary (sc-34877)', function () {
     expect(html).to.include('&quot;prefix&quot;:&quot;9(1&amp;2) Has the person displayed fire safety instructions? &quot;')
     expect(html).to.include('fieldErrorMessage(\'q\', { title: "9(1\\u00262) Has the person displayed fire safety instructions?", ask: \'select\' })')
     expect(html).to.not.include('&lt;br')
+  })
+
+  it('keeps a plain < or > in a title', function () {
+    const html = card([{ type: 'Input.Number', id: 'n', title: 'Is it < 5 and > 2?' }])
+    expect(html).to.include('&quot;title&quot;:&quot;Is it &lt; 5 and > 2?&quot;')
   })
 
   it('is left out of cards with no inputs', function () {
