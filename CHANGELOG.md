@@ -1,3 +1,9 @@
+## [1.288.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.287.0...v1.288.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34933] Shared button styles, icons and tooltips for all actions ([#507](https://github.com/wmfs/cardscript-to-quasar/issues/507)) ([4048ab6](https://github.com/wmfs/cardscript-to-quasar/commit/4048ab636f3d5d10b1a123e3ce4df4928b8ed15a))
+
 ## [1.287.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.286.0...v1.287.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
