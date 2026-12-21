@@ -44,6 +44,60 @@ describe('Tag (sc-34765)', function () {
   it('takes color, like every other component (sc-34749)', function () {
     expect(Tag({ type: 'Tag', text: 'TEXT', color: 'ok' }, null)).to.include('bg-ok-container')
   })
+  it('outline: border and text in the colour, no fill (sc-35116)', function () {
+    expect(Tag({ type: 'Tag', text: 'TEXT', color: 'danger', outline: true }, null))
+      .to.eql('<span class="space-ma-1 status-tag status-tag--outline text-danger"><span>TEXT</span></span>')
+    expect(Tag({ type: 'Tag', text: 'TEXT', outline: true }, null)).to.include('status-tag--outline text-subtle')
+    expect(Tag({ type: 'Tag', text: 'TEXT', color: 'ok', icon: 'check', outline: true }, null))
+      .to.eql('<span class="space-ma-1 status-tag status-tag--outline text-ok"><q-icon name="check" aria-hidden="true"></q-icon><span>TEXT</span></span>')
+  })
+})
+
+describe('badges are tags (sc-35116)', function () {
+  const List = require('./../lib/builders/List')
+  const FactSet = require('./../lib/builders/FactSet')
+  const MarkupTable = require('./../lib/builders/MarkupTable')
+  const CardList = require('./../lib/builders/CardList')
+
+  const badge = [
+    { text: 'Open', color: 'ok' },
+    { text: 'Late', color: 'danger', icon: 'warning', outline: true, showWhen: 'item.late' },
+    { color: 'warn', icon: 'priority_high' }
+  ]
+  const open = '<span class="space-ma-1 status-tag bg-ok-container"><span>Open</span></span>'
+  const late = '<template v-if="item.late"><span class="space-ma-1 status-tag status-tag--outline text-danger"><q-icon name="warning" aria-hidden="true"></q-icon><span>Late</span></span></template>'
+
+  function expectTags (html) {
+    expect(html).to.include(open + late)
+    expect(html).to.not.include('q-chip')
+    expect(html).to.not.include('priority_high') // no text, so left out
+  }
+
+  it('List, both styles', function () {
+    expectTags(List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', badge } }, {}))
+    expectTags(List({ type: 'List', listStyle: 'card', arrayPath: 'data.x', templates: { label: 'L', badge } }, {}))
+  })
+
+  it('FactSet', function () {
+    expectTags(FactSet({ type: 'FactSet', facts: [{ title: 'T', value: 'V', badge }] }, {}))
+  })
+
+  it('MarkupTable, both orientations', function () {
+    const columns = [{ title: 'T', value: '{{ item.v }}', badge }]
+    expectTags(MarkupTable({ type: 'MarkupTable', arrayPath: 'data.x', columns }, {}))
+    expectTags(MarkupTable({ type: 'MarkupTable', arrayPath: 'data.x', orientation: 'vertical', columns }, {}))
+  })
+
+  it('CardList', function () {
+    expectTags(CardList({ type: 'CardList', id: 'c', instanceTemplate: { title: 'T', badge }, card: { type: 'AdaptiveCard', body: [] } }, {}))
+    // The parser closes a CardList after its card; called on its own here, so close it
+    require('./../lib/utils/card-list-tracker').removeCardList('c')
+  })
+
+  it('a List badge must be a list of tags: text and badgeColor are gone', function () {
+    const html = List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', badge: 'Old', badgeColor: 'accent' } }, {})
+    expect(html).to.not.include('status-tag')
+  })
 })
 
 describe('tag spacing (sc-34748)', function () {
