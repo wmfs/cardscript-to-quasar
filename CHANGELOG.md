@@ -1,3 +1,9 @@
+## [1.291.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.290.0...v1.291.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35116] Tag: merge Chip and List/FactSet/MarkupTable badges into one Tag element ([#511](https://github.com/wmfs/cardscript-to-quasar/issues/511)) ([4bbc42f](https://github.com/wmfs/cardscript-to-quasar/commit/4bbc42fc70b02a07fbb4dd58d132c48741d5f2d9))
+
 ## [1.290.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.289.0...v1.290.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
