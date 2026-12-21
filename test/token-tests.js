@@ -48,7 +48,7 @@ describe('design token tests (sc-35040)', function () {
 })
 
 describe('colour fills and tints (sc-35040)', function () {
-  const Chip = require('./../lib/builders/Chip')
+  const Tag = require('./../lib/builders/Tag')
   const Action = require('./../lib/builders/Action-template')
   const { fill, tint } = require('./../lib/utils/color-reference')
 
@@ -64,19 +64,19 @@ describe('colour fills and tints (sc-35040)', function () {
     expect(html).to.not.include('text-white')
   })
 
-  it('Chip is a status tag with a tint, not an outlined chip (sc-35342)', () => {
-    const html = Chip({ type: 'Chip', text: 'Done', color: 'good' }, null)
+  it('Tag is a status tag with a tint, not an outlined chip (sc-35342)', () => {
+    const html = Tag({ type: 'Tag', text: 'Done', colour: 'good' }, null)
     expect(html).to.include('class="space-ma-1 status-tag bg-ok-container"')
     expect(html).to.not.include('chip-outlined')
   })
 
-  it('Chip with no colour is a neutral status tag', () => {
-    const html = Chip({ type: 'Chip', text: 'Draft' }, null)
+  it('Tag with no colour is a neutral status tag', () => {
+    const html = Tag({ type: 'Tag', text: 'Draft' }, null)
     expect(html).to.include('status-tag bg-neutral-container')
   })
 
-  it('Badge is a status tag with a tint', () => {
-    const html = Chip({ type: 'Chip', style: 'badge', text: 'Light', color: 'light' }, null)
+  it('Tag with an old colour name is a status tag with a tint', () => {
+    const html = Tag({ type: 'Tag', text: 'Light', colour: 'light' }, null)
     expect(html).to.include('status-tag bg-neutral-container')
     expect(html).to.not.include('text-color')
   })
