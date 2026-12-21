@@ -100,6 +100,49 @@ describe('badges are tags (sc-35116)', function () {
   })
 })
 
+describe('Collapsible badge and Table flag are tags (sc-35436)', function () {
+  const Collapsible = require('./../lib/builders/Collapsible')
+  const Table = require('./../lib/builders/Table')
+
+  it('Collapsible: a list of tags beside the title', function () {
+    const html = Collapsible({
+      type: 'Collapsible',
+      title: 'Title',
+      badge: [
+        { text: '3', color: 'danger' },
+        { text: 'Late', color: 'warn', icon: 'warning', outline: true, showWhen: 'data.late' },
+        { color: 'ok', icon: 'check' }
+      ]
+    }, {})
+    expect(html).to.include(
+      '<q-item-label>Title' +
+      '<span class="space-ma-1 status-tag bg-danger-container"><span>3</span></span>' +
+      '<template v-if="data.late"><span class="space-ma-1 status-tag status-tag--outline text-warn"><q-icon name="warning" aria-hidden="true"></q-icon><span>Late</span></span></template>' +
+      '</q-item-label>'
+    )
+    expect(html).to.not.include('q-badge')
+    expect(html).to.not.include('name="check"') // no text, so left out
+  })
+
+  it('Collapsible: a text badge and badgeColor are gone', function () {
+    const html = Collapsible({ type: 'Collapsible', title: 'Title', badge: 'Old', badgeColor: 'danger' }, {})
+    expect(html).to.not.include('status-tag')
+    expect(html).to.not.include('Old')
+  })
+
+  it('Table: a flag is a tag shown when the row matches', function () {
+    const html = Table({
+      type: 'Table',
+      arrayPath: 'data.rows',
+      columns: [{ title: 'Name', field: 'name', flag: { field: 'status', value: 'late', text: 'Late', color: 'danger', icon: 'warning' } }]
+    }, {})
+    expect(html).to.include(
+      '<template v-if="props.row[\'status\'] === \'late\'"><span class="space-ma-1 status-tag bg-danger-container"><q-icon name="warning" aria-hidden="true"></q-icon><span>Late</span></span></template>'
+    )
+    expect(html).to.not.include('q-chip')
+  })
+})
+
 describe('tag spacing (sc-34748)', function () {
   it('even space around a tag when spacing is not set', function () {
     expect(Tag({ text: 'TEXT', spacing: null }, null)).to.include('<span class="space-ma-1 status-tag bg-neutral-container">')
