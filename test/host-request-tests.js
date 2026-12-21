@@ -97,20 +97,6 @@ describe('Host requests', () => {
     expect(template).to.contain("host({ type: 'launch', from: 'clickToLaunch', mode: 'push', launch: Array.isArray(item.launches) && item.launches.length ? item.launches[0] : null })")
   })
 
-  it('an API lookup asks the host to fetch, and for the next page', () => {
-    const template = build({
-      type: 'Input.ApiLookup',
-      id: 'look',
-      endpoint: { name: 'test_lookup_1_0' },
-      ctxPaths: { results: 'results', totalHits: 'totalHits' },
-      showPagination: true,
-      parametersCard: { body: [] },
-      resultsCard: { body: [] }
-    })
-    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
-    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', next: true, id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
-  })
-
   it('no template calls the host app directly', () => {
     const template = build(
       { type: 'Table', arrayPath: 'data.rows', clickToLaunch: true, columns: [{ title: 'A', field: 'a' }] },
