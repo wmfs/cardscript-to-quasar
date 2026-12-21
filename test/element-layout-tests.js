@@ -80,3 +80,24 @@ describe('one spacing scale (sc-34748)', function () {
     expect(html).to.not.include('q-px-none\'')
   })
 })
+
+describe('text and actions in a row (sc-35350)', function () {
+  it('wraps, so labels and buttons never squeeze', function () {
+    const html = build({ type: 'Container', justifyContent: true, padding: 'none' })
+    const sectionClasses = html.match(/<q-card-section[^>]* class="([^"]*)"/)[1].split(' ')
+    expect(sectionClasses).to.include.members(['q-pa-none', 'content-row'])
+    expect(html).to.include('flex-wrap: wrap')
+    expect(html).to.include('gap: var(--space-2, 8px)')
+  })
+
+  it('gives a button its full label as a title, unless it has a tooltip', function () {
+    expect(build({ type: 'Action.Submit', title: 'Search tasks' })).to.include('title="Search tasks"')
+    expect(build({ type: 'Action.Submit', title: 'Go', tooltip: 'Search' })).to.not.include('title="Go"')
+  })
+
+  it('leaves other containers unchanged', function () {
+    const html = build({ type: 'Container' })
+    expect(html).to.not.include('content-row')
+    expect(html).to.not.include('display: flex')
+  })
+})
