@@ -85,6 +85,26 @@ The host app's component must provide:
 
 and these classes: `form-group`, `form-group--error`, `form-label-row`, `form-label`, `form-hint`, `form-error-message`, `input-width-postcode`, `input-width-10`, `input-width-20`, `visually-hidden`, `error-summary`, `error-summary__title` and `error-summary__list`. After a failed submit, focus `#cardscript-error-summary`.
 
+## Action buttons
+
+Every action that shows a button takes `style`, `icon` and `tooltip` (see cardscript-schema's README for when to use each style).
+
+| `style` | Quasar button |
+| ------- | ------------- |
+| `start` (`positive`) | Solid `ok` |
+| `primary` | Solid `brand` |
+| `secondary` (`standard`) | `outline`, `brand` |
+| `quiet` | `flat`, `link` |
+| `warning` | Solid `danger` |
+
+- Each button has the classes `action-btn` and `action-btn--<style>`, so the host app can lay out card actions by style (e.g. secondary and quiet buttons as links on phones). A button with its own `color` (not grey) also has `action-btn--coloured`, so the host app can keep that colour
+- `color` changes the colour but keeps the style
+- `icon` with no `title`: a round icon button, with the `tooltip` as its `aria-label`. Always give one: without it the label is the icon name in words, e.g. "Content copy"
+- In an ActionSet `list` or `dropdown`, actions are links or menu items: `icon` and `tooltip` work, and `style: warning` makes the item red. Other styles don't apply
+- `tooltip` shows on hover and is given to screen readers as `aria-description`. It never opens a popup, so a tap always presses the button
+
+The host app sets bold text and 4px corners on buttons; round buttons stay round.
+
 ## Developing a component
 
 Adding or changing an element touches several packages: see [CONTRIBUTING.md](CONTRIBUTING.md) for the steps, the release order and a checklist.
