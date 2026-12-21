@@ -27,7 +27,7 @@ describe('Shared input layout (sc-34877)', function () {
   })
 
   it('no longer uses Quasar\'s error message under the input', function () {
-    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
+    for (const type of ['Input.Text', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
       const html = build({ type, id: 'a', title: 'A', choices: [] })
       expect(html, type).to.not.include(':error-message')
       expect(html, type).to.include('class="form-error-message"')
@@ -186,7 +186,7 @@ describe('Input tag beside the label (sc-35359)', function () {
   })
 
   it('works on every input that uses the shared layout', function () {
-    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
+    for (const type of ['Input.Text', 'Input.Number', 'Input.Date', 'Input.DateTime', 'Input.Time', 'Input.ChoiceSet']) {
       const html = build({ type, id: 'a', title: 'A', choices: [], tag })
       expect(html, type).to.include('Missing risk factor')
       expect(html.indexOf('form-label-row'), type).to.be.below(html.indexOf('Missing risk factor'))
@@ -220,5 +220,73 @@ describe('Input tag beside the label (sc-35359)', function () {
 
   it('leaves inputs without a tag as they were', function () {
     expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('q-chip')
+  })
+})
+
+describe('Input.Text style, autocomplete and character count (sc-34883)', function () {
+  it('has no Input.Email, Input.TelephoneNumber or Input.Name builders', function () {
+    for (const type of ['Input.Email', 'Input.TelephoneNumber', 'Input.Name']) expect(builders[type], type).to.equal(undefined)
+  })
+
+  it('sets the input type from style, so phones show the right keyboard', function () {
+    const tel = build({ type: 'Input.Text', id: 'phone', title: 'Phone number', style: 'tel' })
+    expect(tel).to.include('type="tel"')
+    expect(tel).to.include('spellcheck="false"')
+    expect(tel).to.not.include('min="0"')
+    expect(tel).to.not.include('disable-input-number-arrows')
+
+    expect(build({ type: 'Input.Text', id: 'email', title: 'Email', style: 'email' })).to.include('type="email"')
+
+    const text = build({ type: 'Input.Text', id: 'a', title: 'A', style: 'text' })
+    expect(text).to.not.include('type=')
+    expect(text).to.not.include('spellcheck')
+  })
+
+  it('has no default icon or title for tel and email', function () {
+    const html = build({ type: 'Input.Text', id: 'phone', style: 'tel' })
+    expect(html).to.not.include('q-icon')
+    expect(html).to.not.include('form-label')
+  })
+
+  it('ignores style on several lines or the editor', function () {
+    expect(build({ type: 'Input.Text', id: 'a', style: 'email', isMultiline: true })).to.not.include('type="email"')
+    expect(build({ type: 'Input.Text', id: 'a', style: 'email', editor: true })).to.not.include('type="email"')
+  })
+
+  it('lets the browser fill in the answer with autocomplete', function () {
+    expect(build({ type: 'Input.Text', id: 'n', autocomplete: 'name' })).to.include('autocomplete="name"')
+    expect(build({ type: 'Input.Text', id: 'm', style: 'tel', autocomplete: 'mobile tel' })).to.include('autocomplete="mobile tel"')
+    expect(build({ type: 'Input.Text', id: 'n', autocomplete: 'x" onfocus="alert(1)' })).to.not.include('autocomplete')
+    expect(build({ type: 'Input.Text', id: 'n', autocomplete: 'name', editor: true })).to.not.include('autocomplete')
+  })
+
+  it('shows a character count under the input when maxLength is set', function () {
+    const html = build({ type: 'Input.Text', id: 'notes', title: 'Notes', maxLength: 200 })
+    expect(html.indexOf('<q-input')).to.be.below(html.indexOf('form-character-count'))
+    expect(html).to.include('<div id="cardscript-input-notes-count-hint" class="visually-hidden">You can enter up to 200 characters</div>')
+    expect(html).to.include('class="form-character-count" :class="{ \'form-character-count--error\': 0 > (200 - String(data.notes == null ? \'\' : data.notes).length) }" aria-hidden="true"')
+    expect(html).to.include('class="visually-hidden" aria-live="polite">{{ 50 >= (200 - ')
+    expect(html).to.include(':aria-describedby="(v$.data.notes ? v$.data.notes.$error : false) ? \'cardscript-input-notes-count-hint cardscript-input-notes-error\' : \'cardscript-input-notes-count-hint\'"')
+  })
+
+  it('reads the hint before the character count limit', function () {
+    const html = build({ type: 'Input.Text', id: 'n', title: 'N', subtitle: 'Hint', maxLength: 10 })
+    expect(html).to.include(': \'cardscript-input-n-hint cardscript-input-n-count-hint\'"')
+  })
+
+  it('says how many characters are left, or how many too many', function () {
+    const html = build({ type: 'Input.Text', id: 'n', maxLength: 10 })
+    const expression = html.match(/aria-hidden="true">\{\{ (.*?) \}\}<\/div>/)[1]
+    const message = value => new Function('data', `return ${expression}`)({ n: value }) // eslint-disable-line no-new-func
+    expect(message(null)).to.equal('You have 10 characters remaining')
+    expect(message('123456789')).to.equal('You have 1 character remaining')
+    expect(message('12345678901')).to.equal('You have 1 character too many')
+    expect(message('123456789012')).to.equal('You have 2 characters too many')
+  })
+
+  it('has no character count without maxLength, or on the editor', function () {
+    expect(build({ type: 'Input.Text', id: 'n' })).to.not.include('form-character-count')
+    expect(build({ type: 'Input.Text', id: 'n', maxLength: 10, editor: true })).to.not.include('form-character-count')
+    expect(build({ type: 'Input.Text', id: 'n', maxLength: 'lots' })).to.not.include('form-character-count')
   })
 })
