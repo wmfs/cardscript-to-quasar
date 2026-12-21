@@ -80,3 +80,18 @@ describe('one spacing scale (sc-34748)', function () {
     expect(html).to.not.include('q-px-none\'')
   })
 })
+
+describe('text and actions in a row (sc-35350)', function () {
+  it('wraps, so labels and buttons never squeeze', function () {
+    const html = build({ type: 'Container', justifyContent: true, padding: 'none' })
+    expect(html).to.include('class="q-pa-none content-row"')
+    expect(html).to.include('flex-wrap: wrap')
+    expect(html).to.include('gap: var(--space-2, 8px)')
+  })
+
+  it('leaves other containers unchanged', function () {
+    const html = build({ type: 'Container' })
+    expect(html).to.not.include('content-row')
+    expect(html).to.not.include('display: flex')
+  })
+})
