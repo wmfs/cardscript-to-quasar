@@ -1,3 +1,9 @@
+## [1.289.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.288.0...v1.289.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35350] Buttons: standard height, labels never wrap  ([#508](https://github.com/wmfs/cardscript-to-quasar/issues/508)) ([13dae65](https://github.com/wmfs/cardscript-to-quasar/commit/13dae65a8b62282316a3998595427ebd709f51f7))
+
 ## [1.288.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.287.0...v1.288.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
