@@ -89,6 +89,11 @@ describe('text and actions in a row (sc-35350)', function () {
     expect(html).to.include('gap: var(--space-2, 8px)')
   })
 
+  it('gives a button its full label as a title, unless it has a tooltip', function () {
+    expect(build({ type: 'Action.Submit', title: 'Search tasks' })).to.include('title="Search tasks"')
+    expect(build({ type: 'Action.Submit', title: 'Go', tooltip: 'Search' })).to.not.include('title="Go"')
+  })
+
   it('leaves other containers unchanged', function () {
     const html = build({ type: 'Container' })
     expect(html).to.not.include('content-row')
