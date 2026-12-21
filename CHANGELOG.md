@@ -1,3 +1,9 @@
+## [1.290.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.289.0...v1.290.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34765] Chip → Tag and TagGroup, and Icon size and altText ([#509](https://github.com/wmfs/cardscript-to-quasar/issues/509)) ([5ea0896](https://github.com/wmfs/cardscript-to-quasar/commit/5ea08965f5930394fe589ba94d8c6814fb42cd24))
+
 ## [1.289.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.288.0...v1.289.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
