@@ -97,9 +97,10 @@ Every action that shows a button takes `style`, `icon` and `tooltip` (see cardsc
 | `quiet` | `flat`, `link` |
 | `warning` | Solid `danger` |
 
-- Each button has the classes `action-btn` and `action-btn--<style>`, so the host app can lay out card actions by style (e.g. secondary and quiet buttons as links on phones)
+- Each button has the classes `action-btn` and `action-btn--<style>`, so the host app can lay out card actions by style (e.g. secondary and quiet buttons as links on phones). A button with its own `color` (not grey) also has `action-btn--coloured`, so the host app can keep that colour
 - `color` changes the colour but keeps the style
-- `icon` with no `title`: a round icon button, with the `tooltip` as its `aria-label`
+- `icon` with no `title`: a round icon button, with the `tooltip` as its `aria-label`. Always give one: without it the label is the icon name in words, e.g. "Content copy"
+- In an ActionSet `list` or `dropdown`, actions are links or menu items: `icon` and `tooltip` work, and `style: warning` makes the item red. Other styles don't apply
 - `tooltip` shows on hover and is given to screen readers as `aria-description`. It never opens a popup, so a tap always presses the button
 
 The host app sets bold text and 4px corners on buttons; round buttons stay round.

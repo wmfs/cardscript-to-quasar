@@ -41,7 +41,7 @@ describe('Action buttons: style, icon and tooltip (sc-34933)', () => {
   })
 
   it('color changes the colour but keeps the style', () => {
-    expect(button({ type: 'Action.Cancel', style: 'secondary', color: 'danger' })).to.include('action-btn--secondary"').and.include('outline color="danger"')
+    expect(button({ type: 'Action.Cancel', style: 'secondary', color: 'danger' })).to.include('action-btn--secondary action-btn--coloured"').and.include('outline color="danger"')
     expect(button({ type: 'Action.Cancel', color: 'danger' })).to.include('color="danger" text-color="white"')
   })
 
@@ -54,7 +54,8 @@ describe('Action buttons: style, icon and tooltip (sc-34933)', () => {
     expect(html).to.include('round aria-label="Print this card"')
     expect(html).to.not.match(/ label="/)
     expect(html).to.include('<q-tooltip')
-    expect(button({ type: 'Action.PrintCard', icon: 'print', title: undefined })).to.include('aria-label="print"')
+    expect(button({ type: 'Action.PrintCard', icon: 'print', title: undefined })).to.include('aria-label="Print"')
+    expect(button({ type: 'Action.CopyToClipboard', icon: 'content_copy', title: undefined })).to.include('aria-label="Content copy"')
   })
 
   it('a tooltip shows on hover and never opens a popup that would stop a tap pressing the button', () => {
@@ -63,6 +64,22 @@ describe('Action buttons: style, icon and tooltip (sc-34933)', () => {
     expect(html).to.include('<q-tooltip')
     expect(html).to.not.include('q-popup-proxy')
     expect(html).to.not.include('$q.platform.is.desktop')
+  })
+
+  it('list and dropdown actions take a tooltip, and warning makes them red', () => {
+    const html = Action({ type: 'Action.PushCard', title: 'Delete audit', style: 'warning', tooltip: 'Cannot be undone', stateMachineName: 'a' }, { ActionSet: true, ActionStyle: 'dropdown' })
+    expect(html).to.include('text-danger')
+    expect(html).to.include('aria-description="Cannot be undone"')
+    expect(html).to.include('<q-tooltip')
+    expect(html).to.not.include('q-popup-proxy')
+    const plain = Action({ type: 'Action.PushCard', title: 'Open', style: 'secondary', stateMachineName: 'a' }, { ActionSet: true, ActionStyle: 'list' })
+    expect(plain).to.not.include('text-danger')
+  })
+
+  it('marks a custom colour so the host app can keep it', () => {
+    expect(button({ type: 'Action.Cancel', color: 'danger' })).to.include('action-btn--coloured')
+    expect(button({ type: 'Action.Cancel', color: 'standard' })).to.not.include('action-btn--coloured')
+    expect(button({ type: 'Action.Cancel' })).to.not.include('action-btn--coloured')
   })
 
   it('list and dropdown actions show their icon', () => {
