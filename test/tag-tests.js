@@ -14,7 +14,7 @@ describe('Tag (sc-34765)', function () {
   })
 
   it('icon before the text, hidden from screen readers', function () {
-    expect(Tag({ type: 'Tag', text: 'TEXT', icon: 'repeat', colour: 'ok' }, null))
+    expect(Tag({ type: 'Tag', text: 'TEXT', icon: 'repeat', color: 'ok' }, null))
       .to.eql('<span class="space-ma-1 status-tag bg-ok-container"><q-icon name="repeat" aria-hidden="true"></q-icon><span>TEXT</span></span>')
   })
 
@@ -28,8 +28,8 @@ describe('Tag (sc-34765)', function () {
       brand: 'bg-info-container',
       grey: 'bg-neutral-container'
     }
-    for (const [colour, tint] of Object.entries(tints)) {
-      expect(Tag({ type: 'Tag', text: colour, colour }, null), colour).to.include(`status-tag ${tint}"`)
+    for (const [color, tint] of Object.entries(tints)) {
+      expect(Tag({ type: 'Tag', text: color, color }, null), color).to.include(`status-tag ${tint}"`)
     }
   })
 
@@ -41,8 +41,8 @@ describe('Tag (sc-34765)', function () {
     expect(Tag({ type: 'Tag', text: 'TEXT', showWhen: 'data.a' }, null)).to.match(/^<template v-if="data.a"><span/)
   })
 
-  it('ignores the old color attribute: colour is the attribute', function () {
-    expect(Tag({ type: 'Tag', text: 'TEXT', color: 'ok' }, null)).to.include('bg-neutral-container')
+  it('takes color, like every other component (sc-34749)', function () {
+    expect(Tag({ type: 'Tag', text: 'TEXT', color: 'ok' }, null)).to.include('bg-ok-container')
   })
 })
 
@@ -70,7 +70,7 @@ describe('TagGroup (sc-34765)', function () {
   it('puts its tags in one wrapping row', function () {
     const html = TagGroup({
       type: 'TagGroup',
-      tags: [{ text: 'Open', colour: 'ok' }, { text: 'Overdue', colour: 'danger', icon: 'warning', showWhen: 'data.late' }]
+      tags: [{ text: 'Open', color: 'ok' }, { text: 'Overdue', color: 'danger', icon: 'warning', showWhen: 'data.late' }]
     }, null)
     expect(html).to.eql(
       '<div class="tag-group row items-center">' +
@@ -86,7 +86,7 @@ describe('TagGroup (sc-34765)', function () {
   })
 
   it('tags take no spacing of their own, and tags with no text are left out', function () {
-    const html = TagGroup({ type: 'TagGroup', tags: [{ text: 'A', spacing: 'large' }, { colour: 'ok' }, null] }, null)
+    const html = TagGroup({ type: 'TagGroup', tags: [{ text: 'A', spacing: 'large' }, { color: 'ok' }, null] }, null)
     expect(html).to.eql('<div class="tag-group row items-center"><span class="space-ma-1 status-tag bg-neutral-container"><span>A</span></span></div>')
   })
 

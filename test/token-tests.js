@@ -65,7 +65,7 @@ describe('colour fills and tints (sc-35040)', function () {
   })
 
   it('Tag is a status tag with a tint, not an outlined chip (sc-35342)', () => {
-    const html = Tag({ type: 'Tag', text: 'Done', colour: 'good' }, null)
+    const html = Tag({ type: 'Tag', text: 'Done', color: 'good' }, null)
     expect(html).to.include('class="space-ma-1 status-tag bg-ok-container"')
     expect(html).to.not.include('chip-outlined')
   })
@@ -76,7 +76,7 @@ describe('colour fills and tints (sc-35040)', function () {
   })
 
   it('Tag with an old colour name is a status tag with a tint', () => {
-    const html = Tag({ type: 'Tag', text: 'Light', colour: 'light' }, null)
+    const html = Tag({ type: 'Tag', text: 'Light', color: 'light' }, null)
     expect(html).to.include('status-tag bg-neutral-container')
     expect(html).to.not.include('text-color')
   })

@@ -173,7 +173,7 @@ describe('Error summary (sc-34877)', function () {
 })
 
 describe('Input tag beside the label (sc-35359)', function () {
-  const tag = { text: 'Missing risk factor', colour: 'warning', icon: 'warning', showWhen: '!data.c' }
+  const tag = { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.c' }
 
   it('puts the tag inside the label, after the text, styled as a Tag', function () {
     const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], tag })
@@ -203,7 +203,7 @@ describe('Input tag beside the label (sc-35359)', function () {
   })
 
   it('has no empty label row for a tag with no text', function () {
-    expect(build({ type: 'Input.Text', id: 'a', tag: { colour: 'warning' } })).to.not.include('form-label-row')
+    expect(build({ type: 'Input.Text', id: 'a', tag: { color: 'warning' } })).to.not.include('form-label-row')
   })
 
   it('hides the tag with its input', function () {
