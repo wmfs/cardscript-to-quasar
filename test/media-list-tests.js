@@ -51,19 +51,30 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
     expect(html).to.include('item.day')
   })
 
-  it('tags, then a Show on map link that opens the map tab and selects the marker', function () {
+  it('tags, and no Show on map link: the whole item selects its marker, opening the map tab first', function () {
     const html = List(definition, {})
     expect(html).to.include('status-tag bg-danger-container')
-    expect(html).to.include('class="cardscript-show-on-map"')
-    expect(html).to.include('v-if="item.markerId !== undefined && item.markerId !== null"')
-    expect(html).to.include("data.mapTabsTabSet = 'tab-0'; data.iipMapSelected = null; $nextTick(() => { data.iipMapSelected = item.markerId })")
-    expect(html).to.include('Show on map')
+    expect(html).to.not.include('Show on map<')
+    expect(html).to.include(':tabindex="(item.markerId !== undefined && item.markerId !== null) ? 0 : null"')
+    expect(html).to.include("@click=\"(item.markerId !== undefined && item.markerId !== null) && !$event.target.closest('a, button') && (data.mapTabsTabSet = 'tab-0', data.iipMapSelected = null, $nextTick(() => { data.iipMapSelected = item.markerId }))\"")
+    expect(html).to.not.match(/@[a-z.]+="if /)
+    expect(html).to.include('@keydown.enter.self=')
+    expect(html).to.include('Select to show on map')
   })
 
-  it('no image column without imgSrcPath, and no link without showOnMap', function () {
+  it('an item without a marker gets a No location tag, and no hover or selection', function () {
+    const html = List(definition, {})
+    expect(html).to.include('<span v-if="!(item.markerId !== undefined && item.markerId !== null)" class="status-tag bg-warn-container cardscript-no-location" style="margin-left: auto">No location</span>')
+    expect(html).to.include('@mouseenter="data.iipMapHovered = (item.markerId !== undefined && item.markerId !== null) ? item.markerId : null"')
+    const custom = List({ ...definition, showOnMap: { mapId: 'iipMap', noLocationText: 'Location not recorded' } }, {})
+    expect(custom).to.include('>Location not recorded</span>')
+  })
+
+  it('no image column without imgSrcPath, and no map behaviour without showOnMap', function () {
     const html = List({ id: 'l', type: 'List', listStyle: 'media', arrayPath: 'data.x', templates: { label: 'L' } }, {})
     expect(html).to.not.include('cardscript-media-item__image')
-    expect(html).to.not.include('cardscript-show-on-map')
+    expect(html).to.not.include('cardscript-no-location')
+    expect(html).to.not.include('tabindex')
     expect(html).to.not.include('cardscript-media-item__tags')
   })
 
@@ -73,10 +84,9 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
     expect(html).to.include(':focus-when-selected="true"')
   })
 
-  it('the selected item is highlighted, and the link uses the link colour', function () {
+  it('the selected item, and the hovered one, are highlighted the same way', function () {
     const html = List(definition, {})
-    expect(html).to.include(":style=\"(item.markerId !== undefined && item.markerId !== null && item.markerId === data.iipMapSelected) ? 'border-left: 4px solid var(--colour-brand, #005EA5); background: var(--colour-page, #f4f8fb)' : ''\"")
-    expect(html).to.include('color: var(--colour-link, #005EA5)')
+    expect(html).to.include("(item.markerId !== undefined && item.markerId !== null && item.markerId === data.iipMapSelected) || ((item.markerId !== undefined && item.markerId !== null) && item.markerId === data.iipMapHovered)) ? 'border-left: 4px solid var(--colour-brand, #005EA5); background: var(--colour-page, #f4f8fb); cursor: pointer'")
   })
 
   it('clicking a marker selects it, and closing its details clears it', function () {
