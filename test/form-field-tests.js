@@ -86,10 +86,10 @@ describe('Shared input layout (sc-34877)', function () {
   })
 
   it('keeps titles safe inside the error message', function () {
-    const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>{{ x }}</b> & "quotes"' })
+    const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>}} x {{</b> & "quotes"' })
     const message = html.match(/\{\{ fieldErrorMessage\((.*)\) \}\}/)[1]
     expect(message).to.not.match(/[<>&]|\{\{|\}\}/)
-    expect(message).to.include('"Odd \\u007b\\u007b x \\u007d\\u007d \\u0026 \\"quotes\\""')
+    expect(message).to.include('"Odd \\u007d\\u007d x \\u007b\\u007b \\u0026 \\"quotes\\""')
   })
 
   it('gives Date and DateTime a focusable, labelled control', function () {
@@ -165,6 +165,52 @@ describe('Error summary (sc-34877)', function () {
   it('keeps a plain < or > in a title', function () {
     const html = card([{ type: 'Input.Number', id: 'n', title: 'Is it < 5 and > 2?' }])
     expect(html).to.include('&quot;title&quot;:&quot;Is it &lt; 5 and > 2?&quot;')
+  })
+
+  it('puts a question first, with or without a question mark at the end', function () {
+    const prefix = title => card([{ type: 'Input.Text', id: 'a', title }]).match(/&quot;prefix&quot;:&quot;(.*?)&quot;\}/)[1]
+    expect(prefix('Are you raising this on behalf of:')).to.equal('Are you raising this on behalf of: ')
+    expect(prefix('Any pets? (e.g. dogs)')).to.equal('Any pets? (e.g. dogs) ')
+    expect(prefix('Please select the outcome')).to.equal('')
+    expect(prefix('Issue date')).to.equal('')
+  })
+
+  describe('titles with templates', function () {
+    // The list in the summary's v-for, run as Vue would, with the card's data
+    const summaryList = (html, data) => {
+      const list = html.match(/v-for="f in (\[.*?\])" :key="f.id"/)[1]
+        .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
+      return new Function('data', `return ${list}`)(data) // eslint-disable-line no-new-func
+    }
+    const title = "{{ data.type === 'OTHER' ? `Who is this ${data.kind} for?` : 'Organisation' }}" // eslint-disable-line no-template-curly-in-string
+
+    it('fills them in, in the summary', function () {
+      const html = card([{ type: 'Input.ChoiceSet', id: 'org', title, choices: [] }])
+      const [other] = summaryList(html, { type: 'OTHER', kind: 'concern' })
+      expect(other.title).to.equal('Who is this concern for?')
+      expect(other.prefix).to.equal('Who is this concern for? ')
+      expect(other.ask).to.equal('select')
+      const [org] = summaryList(html, { type: 'PHONE' })
+      expect(org.title).to.equal('Organisation')
+      expect(org.prefix).to.equal('')
+    })
+
+    it('fills them in, in the message above the input', function () {
+      expect(build({ type: 'Input.Text', id: 'a', title: 'Name of {{ data.who }}' }))
+        .to.include("{{ fieldErrorMessage('a', { title: [\"Name of \",(data.who)].join(''), ask: 'enter' }) }}")
+    })
+
+    it('keeps < and && in a template, and shows nothing for a missing value', function () {
+      const html = card([{ type: 'Input.Text', id: 'a', title: '<b>Room</b> {{ data.n <b.length && data.n > 0 ? "small" : data.none }}<br>More' }])
+      expect(html).to.include('data.n &lt;b.length &amp;&amp; data.n > 0')
+      const text = card([{ type: 'Input.Text', id: 'a', title: 'Room{{ data.none }}' }])
+      expect(summaryList(text, {})[0].title).to.equal('Room')
+    })
+
+    it('does not run a title until its message shows', function () {
+      const html = card([{ type: 'Input.Text', id: 'a', title: 'Name of {{ data.person.name }}', showWhen: 'data.person' }])
+      expect(() => summaryList(html, {})).to.not.throw()
+    })
   })
 
   it('is left out of cards with no inputs', function () {
