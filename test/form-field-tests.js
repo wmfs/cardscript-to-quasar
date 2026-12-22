@@ -3,10 +3,16 @@
 'use strict'
 const cardscriptToQuasar = require('./../lib/')
 const builders = require('./../lib/builders')
+const { templateString, titleExpression } = require('./../lib/utils/title-expression')
 const chai = require('chai')
 const expect = chai.expect
 
 const build = definition => builders[definition.type].conversionFunction(definition, {}, 0)
+// The host app's validation message tests use the same lists: it says "Select an answer" for these
+// questions, and the summary puts the question in front. Change both together.
+const QUESTIONS = ['Is it occupied?', 'Does the person have a sensory impairment', 'Are you raising this on behalf of:', 'Any pets? (e.g. dogs)', 'Please select which command requires this referral?']
+const NOT_QUESTIONS = ['Issue date', 'Please select the outcome', 'If other, please specify', 'State machine name', 'Island', 'Whole address']
+
 const card = body => cardscriptToQuasar({ type: 'AdaptiveCard', body }).template
 
 describe('Shared input layout (sc-34877)', function () {
@@ -92,6 +98,21 @@ describe('Shared input layout (sc-34877)', function () {
     expect(message).to.include('"Odd \\u007d\\u007d x \\u007b\\u007b \\u0026 \\"quotes\\""')
   })
 
+  it('gives back the same text from templateString and titleExpression, whatever it holds', function () {
+    const run = js => new Function('data', `return ${js}`)({ x: 'X' }) // eslint-disable-line no-new-func
+    const hostile = [
+      '{{ alert(1) }}', '}} {{', '</p><script>alert(1)</script>', '<img src=x onerror="alert(1)">',
+      '"; alert(1); "', '\\"; alert(1); //', "' + alert(1) + '", '`${alert(1)}`', '&quot;&lt;', 'line\nbreak\u2028' // eslint-disable-line no-template-curly-in-string
+    ]
+    for (const text of hostile) {
+      const js = templateString(text)
+      expect(js, text).to.not.match(/[<>&{}]/)
+      expect(run(js), text).to.equal(text)
+      if (text.includes('{{')) continue // starts a template, so it's code, not text
+      expect(run(titleExpression(`${text}{{ data.x }}${text}`)), text).to.equal(`${text}X${text}`)
+    }
+  })
+
   it('gives Date and DateTime a focusable, labelled control', function () {
     for (const type of ['Input.Date', 'Input.DateTime']) {
       const html = build({ type, id: 'd', title: 'Visit date' })
@@ -169,10 +190,8 @@ describe('Error summary (sc-34877)', function () {
 
   it('puts a question first, with or without a question mark at the end', function () {
     const prefix = title => card([{ type: 'Input.Text', id: 'a', title }]).match(/&quot;prefix&quot;:&quot;(.*?)&quot;\}/)[1]
-    expect(prefix('Are you raising this on behalf of:')).to.equal('Are you raising this on behalf of: ')
-    expect(prefix('Any pets? (e.g. dogs)')).to.equal('Any pets? (e.g. dogs) ')
-    expect(prefix('Please select the outcome')).to.equal('')
-    expect(prefix('Issue date')).to.equal('')
+    for (const title of QUESTIONS) expect(prefix(title), title).to.equal(`${title} `)
+    for (const title of NOT_QUESTIONS) expect(prefix(title), title).to.equal('')
   })
 
   describe('titles with templates', function () {
