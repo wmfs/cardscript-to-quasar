@@ -169,3 +169,35 @@ describe('Action.Execute without ctxPaths: spinner on the button', () => {
     expect(build({ type: 'Action.Execute', title: 'A', stateMachineName: 'a_1_0' })).to.contain("key: 'execute1'")
   })
 })
+
+describe('Lookup review fixes', () => {
+  it('Pagination needs resultsPerPage on its lookup', () => {
+    const { resultsPerPage, ...unpaged } = lookup
+    expect(() => build(unpaged, { type: 'Pagination', lookup: 'people' })).to.throw(/resultsPerPage/)
+  })
+
+  it('a List or Table lookup must be a lookup in the card', () => {
+    expect(() => build({ type: 'List', lookup: 'nope', templates: { label: 'x' } })).to.throw(/nope/)
+    expect(() => build({ type: 'Table', lookup: 'nope', columns: [] })).to.throw(/nope/)
+  })
+
+  it('unnamed Execute buttons get their own keys', () => {
+    const template = build(
+      { type: 'ActionSet', actionStyle: 'buttons', actions: [{ type: 'Action.Execute', title: 'A', stateMachineName: 'a_1_0' }, { type: 'Action.Execute', title: 'B', stateMachineName: 'b_1_0' }] },
+      { type: 'Action.Execute', title: 'C', stateMachineName: 'c_1_0' }
+    )
+    expect(template).to.contain("key: 'execute1'")
+    expect(template).to.contain("key: 'execute2'")
+    expect(template).to.contain("key: 'execute3'")
+  })
+
+  it('Clear puts toggles, multi-selects and editors back as the card starts them', () => {
+    const pairs = clearDataPaths({ id: 'l', input: { t: '$.t', m: '$.m', e: '$.e', d: '$.d' } }, {
+      t: { type: 'Input.Toggle' },
+      m: { type: 'Input.ChoiceSet', isMultiSelect: true, value: 'A,B' },
+      e: { type: 'Input.Text', editor: true },
+      d: { type: 'Input.Date', value: '$TODAY' }
+    })
+    expect(pairs.slice(0, 4)).to.eql([['data.t', false], ['data.m', ['A', 'B']], ['data.e', ''], ['data.d', null]])
+  })
+})
