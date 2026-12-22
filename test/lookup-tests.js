@@ -35,10 +35,10 @@ describe('Lookups: Action.Execute with an id and ctxPaths (sc-35263)', () => {
     expect(template).to.contain(':disable="data.people.loading || (!data.name)"')
   })
 
-  it('without ctxPaths it is a plain lookup that merges the result, as before', () => {
+  it('without ctxPaths it merges the result, with no lookup state', () => {
     const template = build({ type: 'Action.Execute', id: 'x', title: 'Go', stateMachineName: 'a_1_0', input: {} })
     expect(template).to.contain("from: 'Action.Execute', endpoint:")
-    expect(template).to.not.contain(':loading=')
+    expect(template).to.not.contain('data.x.loading')
   })
 
   it('showClear adds a Clear button that resets the search fields to their defaults and clears the results', () => {
@@ -148,6 +148,24 @@ describe('ActionSet horizontalAlignment', () => {
 describe('Action.Execute without ctxPaths', () => {
   it('passes validateInputs to the host, to check only those fields', () => {
     const template = build({ type: 'Action.Execute', title: 'Check', stateMachineName: 'a_1_0', input: { email: '$.email' }, validateInputs: ['email'] })
-    expect(template).to.contain("from: 'Action.Execute', endpoint: { stateMachineName: 'a_1_0', input: { email: '$.email' } }, validateInputs: [ 'email' ]")
+    expect(template).to.contain("from: 'Action.Execute', endpoint: { stateMachineName: 'a_1_0', input: { email: '$.email' } }, key: 'execute1', validateInputs: [ 'email' ]")
+  })
+})
+
+describe('Action.Execute without ctxPaths: spinner on the button', () => {
+  it('has a key, and its spinner and disabled state read internals.executing', () => {
+    const template = build(
+      { type: 'Action.Execute', title: 'Add one', stateMachineName: 'a_1_0', input: {} },
+      { type: 'Action.Execute', id: 'refresh', title: 'Refresh', stateMachineName: 'b_1_0', input: {}, disableWhen: '!data.x' }
+    )
+    expect(template).to.contain("key: 'execute1'")
+    expect(template).to.contain(":loading=\"!!(internals.executing && internals.executing['execute1'])\"")
+    expect(template).to.contain("key: 'refresh'")
+    expect(template).to.contain(":disable=\"!!(internals.executing && internals.executing['refresh']) || (!data.x)\"")
+  })
+
+  it('numbers keys from 1 in every card', () => {
+    build({ type: 'Action.Execute', title: 'A', stateMachineName: 'a_1_0' })
+    expect(build({ type: 'Action.Execute', title: 'A', stateMachineName: 'a_1_0' })).to.contain("key: 'execute1'")
   })
 })
