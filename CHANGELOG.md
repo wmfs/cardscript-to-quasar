@@ -1,3 +1,9 @@
+## [1.292.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.291.0...v1.292.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35436] Tag: Table flag and Collapsible badge use the Tag builder ([#512](https://github.com/wmfs/cardscript-to-quasar/issues/512)) ([d13b4c4](https://github.com/wmfs/cardscript-to-quasar/commit/d13b4c4b849683fe12c232a18f32f6435ecd1905))
+
 ## [1.291.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.290.0...v1.291.0) (2026-12-21)
 
 ### New Feature(s) :rocket:

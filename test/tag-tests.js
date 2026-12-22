@@ -53,13 +53,13 @@ describe('Tag (sc-34765)', function () {
   })
 })
 
-describe('badges are tags (sc-35116)', function () {
+describe('List, FactSet, MarkupTable and CardList tags (sc-35116, sc-35436)', function () {
   const List = require('./../lib/builders/List')
   const FactSet = require('./../lib/builders/FactSet')
   const MarkupTable = require('./../lib/builders/MarkupTable')
   const CardList = require('./../lib/builders/CardList')
 
-  const badge = [
+  const tags = [
     { text: 'Open', color: 'ok' },
     { text: 'Late', color: 'danger', icon: 'warning', outline: true, showWhen: 'item.late' },
     { color: 'warn', icon: 'priority_high' }
@@ -74,29 +74,75 @@ describe('badges are tags (sc-35116)', function () {
   }
 
   it('List, both styles', function () {
-    expectTags(List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', badge } }, {}))
-    expectTags(List({ type: 'List', listStyle: 'card', arrayPath: 'data.x', templates: { label: 'L', badge } }, {}))
+    expectTags(List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', tags } }, {}))
+    expectTags(List({ type: 'List', listStyle: 'card', arrayPath: 'data.x', templates: { label: 'L', tags } }, {}))
   })
 
   it('FactSet', function () {
-    expectTags(FactSet({ type: 'FactSet', facts: [{ title: 'T', value: 'V', badge }] }, {}))
+    expectTags(FactSet({ type: 'FactSet', facts: [{ title: 'T', value: 'V', tags }] }, {}))
   })
 
   it('MarkupTable, both orientations', function () {
-    const columns = [{ title: 'T', value: '{{ item.v }}', badge }]
+    const columns = [{ title: 'T', value: '{{ item.v }}', tags }]
     expectTags(MarkupTable({ type: 'MarkupTable', arrayPath: 'data.x', columns }, {}))
     expectTags(MarkupTable({ type: 'MarkupTable', arrayPath: 'data.x', orientation: 'vertical', columns }, {}))
   })
 
   it('CardList', function () {
-    expectTags(CardList({ type: 'CardList', id: 'c', instanceTemplate: { title: 'T', badge }, card: { type: 'AdaptiveCard', body: [] } }, {}))
+    expectTags(CardList({ type: 'CardList', id: 'c', instanceTemplate: { title: 'T', tags }, card: { type: 'AdaptiveCard', body: [] } }, {}))
     // The parser closes a CardList after its card; called on its own here, so close it
     require('./../lib/utils/card-list-tracker').removeCardList('c')
   })
 
-  it('a List badge must be a list of tags: text and badgeColor are gone', function () {
-    const html = List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', badge: 'Old', badgeColor: 'accent' } }, {})
+  it('badge is renamed tags (sc-35436): a badge is not shown', function () {
+    const badge = tags
+    expect(List({ type: 'List', arrayPath: 'data.x', templates: { label: 'L', badge } }, {})).to.not.include('status-tag')
+    expect(FactSet({ type: 'FactSet', facts: [{ title: 'T', value: 'V', badge }] }, {})).to.not.include('status-tag')
+    expect(MarkupTable({ type: 'MarkupTable', arrayPath: 'data.x', columns: [{ title: 'T', value: 'V', badge }] }, {})).to.not.include('status-tag')
+  })
+})
+
+describe('Collapsible tags and Table flag (sc-35436)', function () {
+  const Collapsible = require('./../lib/builders/Collapsible')
+  const Table = require('./../lib/builders/Table')
+
+  it('Collapsible: tags beside the title', function () {
+    const html = Collapsible({
+      type: 'Collapsible',
+      title: 'Title',
+      tags: [
+        { text: '3', color: 'danger' },
+        { text: 'Late', color: 'warn', icon: 'warning', outline: true, showWhen: 'data.late' },
+        { color: 'ok', icon: 'check' }
+      ]
+    }, {})
+    expect(html).to.include(
+      '<q-item-label>Title' +
+      '<span class="space-ma-1 status-tag bg-danger-container"><span>3</span></span>' +
+      '<template v-if="data.late"><span class="space-ma-1 status-tag status-tag--outline text-warn"><q-icon name="warning" aria-hidden="true"></q-icon><span>Late</span></span></template>' +
+      '</q-item-label>'
+    )
+    expect(html).to.not.include('q-badge')
+    expect(html).to.not.include('name="check"') // no text, so left out
+  })
+
+  it('Collapsible: badge and badgeColor are gone', function () {
+    const html = Collapsible({ type: 'Collapsible', title: 'Title', badge: 'Old', badgeColor: 'danger' }, {})
+    expect(Collapsible({ type: 'Collapsible', title: 'Title', badge: [{ text: 'Old' }] }, {})).to.not.include('status-tag')
     expect(html).to.not.include('status-tag')
+    expect(html).to.not.include('Old')
+  })
+
+  it('Table: a flag is a tag shown when the row matches', function () {
+    const html = Table({
+      type: 'Table',
+      arrayPath: 'data.rows',
+      columns: [{ title: 'Name', field: 'name', flag: { field: 'status', value: 'late', text: 'Late', color: 'danger', icon: 'warning' } }]
+    }, {})
+    expect(html).to.include(
+      '<template v-if="props.row[\'status\'] === \'late\'"><span class="space-ma-1 status-tag bg-danger-container"><q-icon name="warning" aria-hidden="true"></q-icon><span>Late</span></span></template>'
+    )
+    expect(html).to.not.include('q-chip')
   })
 })
 
