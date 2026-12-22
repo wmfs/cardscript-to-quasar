@@ -1,3 +1,9 @@
+## [1.293.1](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.0...v1.293.1) (2026-12-22)
+
+### Bug Fix(es) :bug:
+
+* [sc-35461] Error messages: fill in templates in titles, and stop doubled verbs ("Enter enter date…") ([#515](https://github.com/wmfs/cardscript-to-quasar/issues/515)) ([66a850b](https://github.com/wmfs/cardscript-to-quasar/commit/66a850b7d74d611a2bea42eb966e404d6395dfbd))
+
 ## [1.293.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.292.0...v1.293.0) (2026-12-22)
 
 ### New Feature(s) :rocket:
