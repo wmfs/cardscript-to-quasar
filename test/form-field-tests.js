@@ -287,3 +287,15 @@ describe('Input tag beside the label (sc-35359)', function () {
     expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('status-tag')
   })
 })
+
+describe('Compact multi-select selection count', function () {
+  const field = extra => build({ type: 'Input.ChoiceSet', id: 'c', title: 'Station area', style: 'compact', isMultiSelect: true, choices: [], ...extra })
+
+  it('shows how many choices are selected by default', function () {
+    expect(field({})).to.include(' counter')
+  })
+
+  it('selectionCount: false hides it', function () {
+    expect(field({ selectionCount: false })).to.not.include(' counter')
+  })
+})

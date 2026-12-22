@@ -108,6 +108,11 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
     expect(Column({ type: 'Column', width: 5, height: '10px" onclick="x' }, {})).to.not.include('height')
   })
 
+  it('markerPanelLabel: false hides the selected pin label while the panel is open', function () {
+    expect(MapBuilder({ id: 'placesMap', type: 'Map', markersArrayPath: 'data.markers', markerDetails: 'panel', markerPanelLabel: false }, {})).to.include(':panel-label="false"')
+    expect(MapBuilder({ id: 'placesMap', type: 'Map', markersArrayPath: 'data.markers', markerDetails: 'panel' }, {})).to.not.include('panel-label')
+  })
+
   it('the map style switch over the map', function () {
     const html = MapBuilder({ id: 'placesMap', type: 'Map', mapStyleSwitch: 'overlay' }, {})
     expect(html).to.include(':style-switch-position="&quot;overlay&quot;"')
