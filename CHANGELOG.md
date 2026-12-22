@@ -1,3 +1,9 @@
+## [1.293.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.292.0...v1.293.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#514](https://github.com/wmfs/cardscript-to-quasar/issues/514)) ([8f8e3c0](https://github.com/wmfs/cardscript-to-quasar/commit/8f8e3c02322ae0bd72ca23cf27528bd41f3ae8e4))
+
 ## [1.292.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.291.0...v1.292.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
