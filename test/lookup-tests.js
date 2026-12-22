@@ -2,7 +2,7 @@
 
 const expect = require('chai').expect
 const cardscriptToQuasar = require('./../lib')
-const { clearDataPaths, searchFieldIds, initialState } = require('./../lib/utils/lookups')
+const { searchFieldIds, initialState } = require('./../lib/utils/lookups')
 
 // Whitespace squashed: long values are wrapped over lines
 const build = (...body) => cardscriptToQuasar({ type: 'AdaptiveCard', body }).template.replace(/\s+/g, ' ')
@@ -41,25 +41,20 @@ describe('Lookups: Action.Execute with an id and ctxPaths (sc-35263)', () => {
     expect(template).to.not.contain('data.x.loading')
   })
 
-  it('showClear adds a Clear button that resets the search fields to their defaults and clears the results', () => {
+  it('showClear adds a Clear button that asks the host to reset the search fields and results', () => {
     const template = build(
       { type: 'Input.Text', id: 'name' },
       { type: 'Input.ChoiceSet', id: 'status', value: 'OPEN', choices: [] },
       { ...lookup, showClear: true }
     )
     expect(template).to.contain('label="Clear"')
-    expect(template).to.contain("action('ResetDataPaths', { dataPaths: [ [ 'data.name', null ], [ 'data.status', 'OPEN' ], [ 'data.people',")
+    expect(template).to.contain("host({ type: 'reset', from: 'Action.Execute', lookup: 'people', fields: [ 'name', 'status' ] })")
   })
 })
 
 describe('Lookup helpers', () => {
   it('search fields are the inputs read with $.', () => {
     expect(searchFieldIds(lookup)).to.eql(['name', 'status'])
-  })
-
-  it('a GDS date field also resets its day, month and year', () => {
-    const pairs = clearDataPaths({ id: 'l', input: { d: '$.d' } }, { d: { type: 'Input.Date', theme: 'GDS' } })
-    expect(pairs[1]).to.eql(['data.d_$DATE', { date: null, month: null, year: null }])
   })
 
   it('a lookup starts on page 1 with no results', () => {
@@ -191,13 +186,8 @@ describe('Lookup review fixes', () => {
     expect(template).to.contain("key: 'execute3'")
   })
 
-  it('Clear puts toggles, multi-selects and editors back as the card starts them', () => {
-    const pairs = clearDataPaths({ id: 'l', input: { t: '$.t', m: '$.m', e: '$.e', d: '$.d' } }, {
-      t: { type: 'Input.Toggle' },
-      m: { type: 'Input.ChoiceSet', isMultiSelect: true, value: 'A,B' },
-      e: { type: 'Input.Text', editor: true },
-      d: { type: 'Input.Date', value: '$TODAY' }
-    })
-    expect(pairs.slice(0, 4)).to.eql([['data.t', false], ['data.m', ['A', 'B']], ['data.e', ''], ['data.d', null]])
+  it('a lookup can\'t be inside a CardList', () => {
+    expect(() => build({ type: 'CardList', id: 'rows', card: { body: [{ type: 'ActionSet', actions: [lookup] }] } })).to.throw(/CardList/)
+    require('./../lib/utils/card-list-tracker').cardLists = [] // tests that call builders directly don't reset it
   })
 })
