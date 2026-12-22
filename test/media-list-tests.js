@@ -1,0 +1,103 @@
+/* eslint-env mocha */
+
+const { expect } = require('chai')
+const List = require('./../lib/builders/List')
+const MapBuilder = require('./../lib/builders/Map')
+const Column = require('./../lib/builders/Column')
+
+describe('List media style, Show on map and sticky columns (sc-35457)', function () {
+  const definition = {
+    id: 'incidents',
+    type: 'List',
+    listStyle: 'media',
+    arrayPath: 'data.incidents',
+    clickToLaunch: true,
+    imgSrcPath: 'item.image',
+    imgPlaceholder: { text: 'No location recorded', icon: 'location_off' },
+    templates: {
+      label: '{{ item.title }}',
+      sublabel: ['{{ item.number }}', '{{ item.address }}'],
+      stamp: ['{{ item.time }}', '{{ item.day }}'],
+      tags: [{ text: 'Live', color: 'live' }]
+    },
+    showOnMap: { mapId: 'iipMap', tabSetId: 'mapTabs', tab: 0 }
+  }
+
+  it('one card per item, with the image or a placeholder tile', function () {
+    const html = List(definition, {})
+    expect(html).to.include('v-for="(item, idx) in data.incidents"')
+    expect(html).to.include('class="cardscript-media-item"')
+    expect(html).to.include('<img v-if="item.image" :src="item.image" alt="" loading="lazy"')
+    expect(html).to.include('<div v-else')
+    expect(html).to.include('No location recorded')
+    expect(html).to.include('name="location_off"')
+  })
+
+  it('the label is a link that opens the first launch', function () {
+    const html = List(definition, {})
+    expect(html).to.include('role="heading" aria-level="3"')
+    expect(html).to.include('<a href="#" class="item-label" style="font-size: inherit" @click.prevent="host({ type: \'launch\', from: \'clickToLaunch\', mode: \'push\'')
+  })
+
+  it('every sublabel line, and the stamp with its first line bold', function () {
+    const html = List(definition, {})
+    expect(html).to.include('item.number')
+    expect(html).to.include('item.address')
+    expect(html).to.include('class="cardscript-media-item__stamp"')
+    expect(html).to.include('font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums')
+    expect(html).to.include('item.day')
+  })
+
+  it('tags, then a Show on map link that opens the map tab and selects the marker', function () {
+    const html = List(definition, {})
+    expect(html).to.include('status-tag bg-danger-container')
+    expect(html).to.include('class="cardscript-show-on-map"')
+    expect(html).to.include('v-if="item.markerId !== undefined && item.markerId !== null"')
+    expect(html).to.include("data.mapTabsTabSet = 'tab-0'; data.iipMapSelected = null; $nextTick(() => { data.iipMapSelected = item.markerId })")
+    expect(html).to.include('Show on map')
+  })
+
+  it('no image column without imgSrcPath, and no link without showOnMap', function () {
+    const html = List({ id: 'l', type: 'List', listStyle: 'media', arrayPath: 'data.x', templates: { label: 'L' } }, {})
+    expect(html).to.not.include('cardscript-media-item__image')
+    expect(html).to.not.include('cardscript-show-on-map')
+    expect(html).to.not.include('cardscript-media-item__tags')
+  })
+
+  it('markers from an array are selected by a Show on map link', function () {
+    const html = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers' }, {})
+    expect(html).to.include(':selected="m.selected === true || (m.id !== undefined && m.id !== null && m.id === data.iipMapSelected)"')
+    expect(html).to.include(':focus-when-selected="true"')
+  })
+
+  it('the selected item is highlighted, and the link uses the link colour', function () {
+    const html = List(definition, {})
+    expect(html).to.include(":style=\"(item.markerId !== undefined && item.markerId !== null && item.markerId === data.iipMapSelected) ? 'border-left: 4px solid var(--colour-brand, #005EA5); background: var(--colour-page, #f4f8fb)' : ''\"")
+    expect(html).to.include('color: var(--colour-link, #005EA5)')
+  })
+
+  it('clicking a marker selects it, and closing its details clears it', function () {
+    const html = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers', markerDetails: 'panel' }, {})
+    expect(html).to.include('@click="data.iipMapSelected = (m.id !== undefined ? m.id : null); $nextTick(() => { const item = ($el && $el.querySelectorAll ? Array.from($el.querySelectorAll(\'[data-map-id=iipMap]\')) : []).find(el => el.dataset.markerId === String(m.id)); if (item) item.scrollIntoView({ block: \'nearest\', behavior: \'smooth\' }) })"')
+    expect(html).to.include('@panelClose="e => { if (data.iipMapSelected === e.id) data.iipMapSelected = null }"')
+  })
+
+  it('items say which marker they are for, so a clicked marker can scroll to its item', function () {
+    const html = List(definition, {})
+    expect(html).to.include('data-map-id="iipMap" :data-marker-id="item.markerId"')
+  })
+
+  it('a column with a fixed height and its own scroll bar', function () {
+    expect(Column({ type: 'Column', width: 5, height: 'max(400px, calc(100vh - 300px))' }, {})).to.include('height: max(400px, calc(100vh - 300px)); overflow-y: auto; padding-top: 4px; padding-bottom: 4px; padding-right: 4px')
+    expect(Column({ type: 'Column', width: 5, height: '10px" onclick="x' }, {})).to.not.include('height')
+  })
+
+  it('a gutter between columns only', function () {
+    expect(require('./../lib/builders/ColumnSet')({ type: 'ColumnSet', gutter: 'large' }, {})).to.include('q-col-gutter-x-lg')
+  })
+
+  it('a sticky column', function () {
+    expect(Column({ type: 'Column', width: 7, sticky: true }, {})).to.include('style="position: sticky; top: 16px; align-self: flex-start"')
+    expect(Column({ type: 'Column', width: 7 }, {})).to.not.include('sticky')
+  })
+})
