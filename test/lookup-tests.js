@@ -190,4 +190,12 @@ describe('Lookup review fixes', () => {
     expect(() => build({ type: 'CardList', id: 'rows', card: { body: [{ type: 'ActionSet', actions: [lookup] }] } })).to.throw(/CardList/)
     require('./../lib/utils/card-list-tracker').cardLists = [] // tests that call builders directly don't reset it
   })
+
+  it('nor can a List, Table or Pagination with lookup', () => {
+    const tracker = require('./../lib/utils/card-list-tracker')
+    for (const element of [{ type: 'List', id: 'l', lookup: 'people', templates: { label: 'x' } }, { type: 'Table', id: 't', lookup: 'people', columns: [] }, { type: 'Pagination', lookup: 'people' }]) {
+      expect(() => build({ type: 'ActionSet', actions: [lookup] }, { type: 'CardList', id: 'rows', card: { body: [element] } })).to.throw(/CardList/)
+      tracker.cardLists = []
+    }
+  })
 })
