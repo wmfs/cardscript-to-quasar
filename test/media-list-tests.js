@@ -39,12 +39,15 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
     expect(html).to.include('<a href="#" class="item-label" style="font-size: inherit" @click.prevent="host({ type: \'launch\', from: \'clickToLaunch\', mode: \'push\'')
   })
 
-  it('every sublabel line, and the stamp with its first line bold', function () {
+  it('every sublabel line, and the stamp as one quiet line: top right, or under the lines on a phone', function () {
     const html = List(definition, {})
     expect(html).to.include('item.number')
     expect(html).to.include('item.address')
-    expect(html).to.include('class="cardscript-media-item__stamp"')
-    expect(html).to.include('font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums')
+    expect(html.match(/class="cardscript-media-item__stamp"/g)).to.have.length(2)
+    expect(html).to.include('v-if="!$q.screen.lt.sm" class="cardscript-media-item__stamp"')
+    expect(html).to.include('v-if="$q.screen.lt.sm" class="cardscript-media-item__stamp"')
+    expect(html).to.include('font-size: 15px')
+    expect(html).to.not.include('font-weight: 700; font-variant-numeric')
     expect(html).to.include('item.day')
   })
 
@@ -90,6 +93,11 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
   it('a column with a fixed height and its own scroll bar', function () {
     expect(Column({ type: 'Column', width: 5, height: 'max(400px, calc(100vh - 300px))' }, {})).to.include('height: max(400px, calc(100vh - 300px)); overflow-y: auto; padding-top: 4px; padding-bottom: 4px; padding-right: 4px')
     expect(Column({ type: 'Column', width: 5, height: '10px" onclick="x' }, {})).to.not.include('height')
+  })
+
+  it('the map style switch over the map', function () {
+    const html = MapBuilder({ id: 'iipMap', type: 'Map', mapStyleSwitch: 'overlay' }, {})
+    expect(html).to.include(':style-switch-position="&quot;overlay&quot;"')
   })
 
   it('a gutter between columns only', function () {
