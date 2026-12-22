@@ -25,8 +25,8 @@ describe('Host requests', () => {
   })
 
   it('an API lookup action asks the host to fetch', () => {
-    const template = build({ type: 'ActionSet', actions: [{ type: 'Action.ApiLookup', title: 'Look up', stateMachineName: 'test_lookup_1_0', input: {} }] })
-    expect(template).to.contain("host({ type: 'fetch', from: 'Action.ApiLookup', endpoint: { stateMachineName: 'test_lookup_1_0', input: {} } })")
+    const template = build({ type: 'ActionSet', actions: [{ type: 'Action.Execute', title: 'Look up', stateMachineName: 'test_lookup_1_0', input: {} }] })
+    expect(template).to.contain("host({ type: 'fetch', from: 'Action.Execute', endpoint: { stateMachineName: 'test_lookup_1_0', input: {} } })")
   })
 
   it('launches from data are passed to the host as they are', () => {

@@ -8,7 +8,7 @@ const { clearDataPaths, searchFieldIds, initialState } = require('./../lib/utils
 const build = (...body) => cardscriptToQuasar({ type: 'AdaptiveCard', body }).template.replace(/\s+/g, ' ')
 
 const lookup = {
-  type: 'Action.ApiLookup',
+  type: 'Action.Execute',
   id: 'people',
   title: 'Search',
   stateMachineName: 'test_searchPeople_1_0',
@@ -17,10 +17,10 @@ const lookup = {
   resultsPerPage: 10
 }
 
-describe('Lookups: Action.ApiLookup with an id and ctxPaths (sc-35263)', () => {
+describe('Lookups: Action.Execute with an id and ctxPaths (sc-35263)', () => {
   it('asks the host to run the lookup, with everything it needs', () => {
     const template = build(lookup)
-    expect(template).to.contain("host({ type: 'fetch', from: 'Action.ApiLookup', lookup: { id: 'people', stateMachineName: 'test_searchPeople_1_0', input: { name: '$.name', status: '$.status', fixed: 'x' }, ctxPaths: { results: 'rows', totalHits: 'count' }, resultsPerPage: 10 } })")
+    expect(template).to.contain("host({ type: 'fetch', from: 'Action.Execute', lookup: { id: 'people', stateMachineName: 'test_searchPeople_1_0', input: { name: '$.name', status: '$.status', fixed: 'x' }, ctxPaths: { results: 'rows', totalHits: 'count' }, resultsPerPage: 10 } })")
   })
 
   it('passes sendLocation and validateInputs when given', () => {
@@ -36,8 +36,8 @@ describe('Lookups: Action.ApiLookup with an id and ctxPaths (sc-35263)', () => {
   })
 
   it('without ctxPaths it is a plain lookup that merges the result, as before', () => {
-    const template = build({ type: 'Action.ApiLookup', id: 'x', title: 'Go', stateMachineName: 'a_1_0', input: {} })
-    expect(template).to.contain("from: 'Action.ApiLookup', endpoint:")
+    const template = build({ type: 'Action.Execute', id: 'x', title: 'Go', stateMachineName: 'a_1_0', input: {} })
+    expect(template).to.contain("from: 'Action.Execute', endpoint:")
     expect(template).to.not.contain(':loading=')
   })
 
@@ -142,5 +142,12 @@ describe('ActionSet horizontalAlignment', () => {
     expect(build({ type: 'ActionSet', actionStyle: 'buttons', horizontalAlignment: 'right', actions: [] })).to.contain('class="row justify-end')
     expect(build({ type: 'ActionSet', actionStyle: 'buttons', horizontalAlignment: 'center', actions: [] })).to.contain('class="row justify-center')
     expect(build({ type: 'ActionSet', actionStyle: 'buttons', actions: [] })).to.not.contain('justify-')
+  })
+})
+
+describe('Action.Execute without ctxPaths', () => {
+  it('passes validateInputs to the host, to check only those fields', () => {
+    const template = build({ type: 'Action.Execute', title: 'Check', stateMachineName: 'a_1_0', input: { email: '$.email' }, validateInputs: ['email'] })
+    expect(template).to.contain("from: 'Action.Execute', endpoint: { stateMachineName: 'a_1_0', input: { email: '$.email' } }, validateInputs: [ 'email' ]")
   })
 })
