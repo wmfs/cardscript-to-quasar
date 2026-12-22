@@ -82,6 +82,7 @@ describe('List media style, Show on map and sticky columns (sc-35457)', function
     const html = MapBuilder({ id: 'iipMap', type: 'Map', markersArrayPath: 'data.markers' }, {})
     expect(html).to.include(':selected="m.selected === true || (m.id !== undefined && m.id !== null && m.id === data.iipMapSelected)"')
     expect(html).to.include(':focus-when-selected="true"')
+    expect(html).to.include(':tags="m.tags"')
   })
 
   it('the selected item, and the hovered one, are highlighted the same way', function () {
