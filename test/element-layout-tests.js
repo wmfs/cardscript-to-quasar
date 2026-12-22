@@ -2,7 +2,6 @@
 
 'use strict'
 const builders = require('./../lib/builders')
-const apiLookupTracker = require('./../lib/utils/api-lookup-tracker')
 const chai = require('chai')
 const expect = chai.expect
 
@@ -19,10 +18,6 @@ describe('spacing, separator and id on builders that used to ignore them', funct
     expect(build({ type: 'Separator', spacing: 'large', separator: true, id: 'line' })).to.equal(
       `<q-separator class="q-my-md space-py-6" style="${SEPARATOR}" id="CARDSCRIPT_line"></q-separator>`
     )
-    const apiLookup = build({ type: 'Input.ApiLookup', id: 'search', separator: true })
-    apiLookupTracker.apiLookup.pop() // no EndInput.ApiLookup here, so leave the tracker as it was
-    expect(apiLookup.match(/style="/g)).to.have.length(1)
-    expect(apiLookup).to.include(`style="border: 1px solid var(--colour-border-strong, #858b8f); ${SEPARATOR}"`)
   })
 
   it('adds spacing to container tags', function () {
@@ -64,13 +59,10 @@ describe('one spacing scale (sc-34748)', function () {
     expect(html).to.not.match(/q-p[ay]-(sm|md|lg|xl)/)
   })
 
-  it('ActionSet, FactSet and Input.ApiLookup use the scale', function () {
+  it('ActionSet and FactSet use the scale', function () {
     expect(build({ type: 'ActionSet', actions: [], spacing: 'large' })).to.include('space-py-6')
     expect(build({ type: 'ActionSet', actions: [], spacing: 'large' })).to.not.include('q-mt-')
     expect(build({ type: 'FactSet', spacing: 'medium', facts: [{ title: 'A', value: 'B' }] })).to.include('space-mt-4')
-    const apiLookup = build({ type: 'Input.ApiLookup', id: 'scaleLookup', spacing: 'small' })
-    apiLookupTracker.apiLookup.pop()
-    expect(apiLookup).to.include('class="space-pa-4 space-py-1"')
   })
 
   it('List items have even padding and a divider between them', function () {

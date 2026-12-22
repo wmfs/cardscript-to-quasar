@@ -81,6 +81,20 @@ describe('Problem count in the card actions (sc-35216)', function () {
     expect(template).to.include("['o\\'k&quot;x&amp;y&lt;z']")
   })
 
+  it('doesn\'t count fields that are hidden, the same as the summary', function () {
+    const { template } = cardscriptToQuasar({
+      type: 'AdaptiveCard',
+      body: [
+        { type: 'Input.Text', id: 'shown', title: 'Shown', validation: { required: true } },
+        { type: 'Container', showWhen: 'data.more', items: [{ type: 'Input.Text', id: 'hidden', title: 'Hidden', validation: { required: true } }] }
+      ],
+      actions: [{ type: 'Action.Submit', title: 'Submit' }]
+    })
+    const count = template.match(/<template v-for="problems in \[([^"]*)\]" :key="'problems'">/)[1]
+    expect(count).to.include("'hidden'")
+    expect(count).to.include('data.more')
+  })
+
   it('leaves it out when the card has no inputs to check', function () {
     const { template } = cardscriptToQuasar({
       type: 'AdaptiveCard',

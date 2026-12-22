@@ -24,9 +24,9 @@ describe('Host requests', () => {
     expect(template).to.not.contain('[Object]')
   })
 
-  it('an API lookup action asks the host to fetch', () => {
-    const template = build({ type: 'ActionSet', actions: [{ type: 'Action.ApiLookup', title: 'Look up', stateMachineName: 'test_lookup_1_0', input: {} }] })
-    expect(template).to.contain("host({ type: 'fetch', from: 'Action.ApiLookup', endpoint: { stateMachineName: 'test_lookup_1_0', input: {} } })")
+  it('an Action.Execute asks the host to fetch', () => {
+    const template = build({ type: 'ActionSet', actions: [{ type: 'Action.Execute', title: 'Look up', stateMachineName: 'test_lookup_1_0', input: {} }] })
+    expect(template).to.contain("host({ type: 'fetch', from: 'Action.Execute', endpoint: { stateMachineName: 'test_lookup_1_0', input: {} }, key: 'execute1' })")
   })
 
   it('launches from data are passed to the host as they are', () => {
@@ -95,20 +95,6 @@ describe('Host requests', () => {
   it('a timeline entry with clickToLaunch asks the host to launch', () => {
     const template = build({ type: 'Timeline', arrayPath: 'data.events', items: [{ type: 'TimelineEntry', title: '{{item.title}}', clickToLaunch: true }] })
     expect(template).to.contain("host({ type: 'launch', from: 'clickToLaunch', mode: 'push', launch: Array.isArray(item.launches) && item.launches.length ? item.launches[0] : null })")
-  })
-
-  it('an API lookup asks the host to fetch, and for the next page', () => {
-    const template = build({
-      type: 'Input.ApiLookup',
-      id: 'look',
-      endpoint: { name: 'test_lookup_1_0' },
-      ctxPaths: { results: 'results', totalHits: 'totalHits' },
-      showPagination: true,
-      parametersCard: { body: [] },
-      resultsCard: { body: [] }
-    })
-    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
-    expect(template).to.contain("host({ type: 'fetch', from: 'Input.ApiLookup', next: true, id: 'look', endpoint: { name: 'test_lookup_1_0' }, ctxPaths: { results: 'results', totalHits: 'totalHits' } })")
   })
 
   it('no template calls the host app directly', () => {
