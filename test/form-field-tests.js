@@ -60,16 +60,19 @@ describe('Shared input layout (sc-34877)', function () {
     expect(html.indexOf('Select all that apply.')).to.be.below(html.indexOf('form-error-message'))
   })
 
-  it('names radio and checkbox groups for screen readers, with the hint and error on the group', function () {
+  it('makes radios and checkboxes a fieldset with the title as its legend (sc-34906)', function () {
     const radios = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', subtitle: 'Pick one', style: 'expanded', choices: [] })
-    expect(radios).to.include('<span class="form-label" id="cardscript-input-c-label">Colour</span>')
-    expect(radios).to.include('<q-field class="choice-group" role="radiogroup" aria-labelledby="cardscript-input-c-label"')
-    expect(radios).to.match(/<q-field [^>]*:aria-invalid=/)
-    expect(radios).to.match(/<q-field [^>]*:aria-describedby=/)
-    expect(radios).to.not.match(/<q-radio [^>]*aria-/)
+    expect(radios).to.match(/^<fieldset id="CARDSCRIPT_c" class="form-group[^>]*><legend class="form-label-row"><span class="form-label" id="cardscript-input-c-label">Colour<\/span><\/legend>/)
+    expect(radios).to.match(/<fieldset [^>]*:aria-describedby="[^"]* \? 'cardscript-input-c-hint cardscript-input-c-error' : 'cardscript-input-c-hint'"/)
+    expect(radios).to.not.include('<q-field')
 
     const checkboxes = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', isMultiSelect: true, choices: [] })
-    expect(checkboxes).to.include('role="group" aria-labelledby="cardscript-input-c-label"')
+    expect(checkboxes).to.include('<div id="cardscript-input-c-hint-2" class="form-hint">Select all that apply.</div>')
+    expect(checkboxes).to.include(": 'cardscript-input-c-hint-2'\"")
+
+    const dropdown = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', choices: [] })
+    expect(dropdown).to.not.include('fieldset')
+    expect(dropdown).to.not.include('legend')
   })
 
   it('keeps single-line text as an input, so Enter does not add new lines', function () {

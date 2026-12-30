@@ -15,7 +15,7 @@ Most packages live in `tymly/cardscript/` in the monorepo; each is its own repo 
 
 - Add the element's definition to `lib/schema.json`, with a `type` enum and a description
 - Every attribute needs a description, allowed values (`enum`) where the builder only accepts some, and a `default` matching the builder's
-- Shared attributes (`id`, `title`, `subtitle`, `icon`, `tooltip`, `showWhen`, `disableWhen`, `validation`, `onChangeResetDataPaths`, `onSelectionEndpoint`): `$ref` `#/definitions/attribute.<name>`, never a copy
+- Shared attributes (`id`, `title`, `subtitle`, `icon`, `tooltip`, `showWhen`, `showUnder` (inputs), `disableWhen`, `validation`, `onChangeResetDataPaths`, `onSelectionEndpoint`): `$ref` `#/definitions/attribute.<name>`, never a copy
 - Add the element to `CardElements` (or `Action` for actions)
 - Container: add its child list to `lib/cardscript-collections.json`
 
