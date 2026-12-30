@@ -3,7 +3,7 @@
 'use strict'
 const cardscriptToQuasar = require('./../lib/')
 const builders = require('./../lib/builders')
-const shownWhen = require('./../lib/utils/shown-when')
+const { shownWhen } = require('@wmfs/cardscript-schema').visibility
 const chai = require('chai')
 const expect = chai.expect
 
@@ -210,5 +210,10 @@ describe('Follow-ups shown under a choice (sc-34906)', function () {
     const html = card([first, { ...set, showWhen: '!data.a' }, other])
     expect(html.lastIndexOf('<fieldset')).to.be.below(html.indexOf('CARDSCRIPT_petsOther'))
     expect(count(html, 'class="choice-reveal"')).to.equal(1)
+  })
+
+  it('lists a field used twice in the error summary while either one shows', function () {
+    const notes = showWhen => ({ type: 'Input.Text', id: 'notes', title: 'Notes', showWhen })
+    expect(card([notes('data.a'), notes('!data.a')])).to.include('&quot;notes&quot;: !!((((data.a)) || ((!data.a))))')
   })
 })

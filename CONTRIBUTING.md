@@ -25,6 +25,7 @@ Shortcut: `node scripts/sync-schema.js` in cardscript-attributes adds what the b
 
 - Builder in `lib/builders/<Type>.js`, registered in `lib/builders/index.js`
 - Use `ComponentBuilder` and the shared helpers in `lib/utils`: `applyElementLayout` (spacing and separator, only when set), `applyComponentId`, `applyTitleLabel`, `applyTooltip`. `showWhen` is handled by `ComponentBuilder`
+- Anything that depends on whether an input is showing: `visibility` from cardscript-schema, never a copy of the rules
 - Inputs: `applyFormField` (label, hint, error message) and `applyInputAttributes` (border, width, ARIA, validation on blur) from `lib/utils/apply-form-field.js`, instead of `applyTitleLabel`. Don't use Quasar's `error-message`: see [Inputs and validation](README.md#inputs-and-validation)
 - `addAttribute` never makes a duplicate: `class` and `style` are combined, anything else replaced
 - Container: add it to `CONTAINERS` in `lib/index.js` (end tag and child path)
@@ -44,7 +45,6 @@ Only where your element needs it. Several of these keep their own list of contai
 | `cardscript-extract-graphs` | Graph definitions | Graphs, and containers that can hold one |
 | `cardscript-vue-sdk` | Internal state for containers (CardList, Stepper, TabSet...) | Containers |
 | `cardscript-table-of-contents` | Table of contents from Containers | Rarely |
-| `cardscript-post-processor` | Hidden values in submitted data (via `cardscript-collections.json`) | Containers (collections file only) |
 | `json-schema-to-cardscript` | Scaffolds cards from model fields | Inputs a model field should map to |
 
 ## 5. Host app
