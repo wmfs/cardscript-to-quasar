@@ -1,3 +1,9 @@
+## [1.295.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.294.0...v1.295.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34883] Input.Text style (tel, email), autocomplete and character count; merge Input.Email, TelephoneNumber and Name ([#510](https://github.com/wmfs/cardscript-to-quasar/issues/510)) ([35c0455](https://github.com/wmfs/cardscript-to-quasar/commit/35c0455dec1b308009af570675b85b9f8b7f078c))
+
 ## [1.294.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.1...v1.294.0) (2026-12-30)
 
 ### New Feature(s) :rocket:
