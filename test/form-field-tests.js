@@ -3,10 +3,16 @@
 'use strict'
 const cardscriptToQuasar = require('./../lib/')
 const builders = require('./../lib/builders')
+const { templateString, titleExpression } = require('./../lib/utils/title-expression')
 const chai = require('chai')
 const expect = chai.expect
 
 const build = definition => builders[definition.type].conversionFunction(definition, {}, 0)
+// The host app's validation message tests use the same lists: it says "Select an answer" for these
+// questions, and the summary puts the question in front. Change both together.
+const QUESTIONS = ['Is it occupied?', 'Does the person have a sensory impairment', 'Are you raising this on behalf of:', 'Any pets? (e.g. dogs)', 'Please select which command requires this referral?']
+const NOT_QUESTIONS = ['Issue date', 'Please select the outcome', 'If other, please specify', 'State machine name', 'Island', 'Whole address']
+
 const card = body => cardscriptToQuasar({ type: 'AdaptiveCard', body }).template
 
 describe('Shared input layout (sc-34877)', function () {
@@ -54,16 +60,19 @@ describe('Shared input layout (sc-34877)', function () {
     expect(html.indexOf('Select all that apply.')).to.be.below(html.indexOf('form-error-message'))
   })
 
-  it('names radio and checkbox groups for screen readers, with the hint and error on the group', function () {
+  it('makes radios and checkboxes a fieldset with the title as its legend (sc-34906)', function () {
     const radios = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', subtitle: 'Pick one', style: 'expanded', choices: [] })
-    expect(radios).to.include('<span class="form-label" id="cardscript-input-c-label">Colour</span>')
-    expect(radios).to.include('<q-field class="choice-group" role="radiogroup" aria-labelledby="cardscript-input-c-label"')
-    expect(radios).to.match(/<q-field [^>]*:aria-invalid=/)
-    expect(radios).to.match(/<q-field [^>]*:aria-describedby=/)
-    expect(radios).to.not.match(/<q-radio [^>]*aria-/)
+    expect(radios).to.match(/^<fieldset id="CARDSCRIPT_c" class="form-group[^>]*><legend class="form-label-row"><span class="form-label" id="cardscript-input-c-label">Colour<\/span><\/legend>/)
+    expect(radios).to.match(/<fieldset [^>]*:aria-describedby="[^"]* \? 'cardscript-input-c-hint cardscript-input-c-error' : 'cardscript-input-c-hint'"/)
+    expect(radios).to.not.include('<q-field')
 
     const checkboxes = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', isMultiSelect: true, choices: [] })
-    expect(checkboxes).to.include('role="group" aria-labelledby="cardscript-input-c-label"')
+    expect(checkboxes).to.include('<div id="cardscript-input-c-hint-2" class="form-hint">Select all that apply.</div>')
+    expect(checkboxes).to.include(": 'cardscript-input-c-hint-2'\"")
+
+    const dropdown = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Colour', choices: [] })
+    expect(dropdown).to.not.include('fieldset')
+    expect(dropdown).to.not.include('legend')
   })
 
   it('keeps single-line text as an input, so Enter does not add new lines', function () {
@@ -86,10 +95,25 @@ describe('Shared input layout (sc-34877)', function () {
   })
 
   it('keeps titles safe inside the error message', function () {
-    const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>{{ x }}</b> & "quotes"' })
+    const html = build({ type: 'Input.Text', id: 'a', title: 'Odd <b>}} x {{</b> & "quotes"' })
     const message = html.match(/\{\{ fieldErrorMessage\((.*)\) \}\}/)[1]
     expect(message).to.not.match(/[<>&]|\{\{|\}\}/)
-    expect(message).to.include('"Odd \\u007b\\u007b x \\u007d\\u007d \\u0026 \\"quotes\\""')
+    expect(message).to.include('"Odd \\u007d\\u007d x \\u007b\\u007b \\u0026 \\"quotes\\""')
+  })
+
+  it('gives back the same text from templateString and titleExpression, whatever it holds', function () {
+    const run = js => new Function('data', `return ${js}`)({ x: 'X' }) // eslint-disable-line no-new-func
+    const hostile = [
+      '{{ alert(1) }}', '}} {{', '</p><script>alert(1)</script>', '<img src=x onerror="alert(1)">',
+      '"; alert(1); "', '\\"; alert(1); //', "' + alert(1) + '", '`${alert(1)}`', '&quot;&lt;', 'line\nbreak\u2028' // eslint-disable-line no-template-curly-in-string
+    ]
+    for (const text of hostile) {
+      const js = templateString(text)
+      expect(js, text).to.not.match(/[<>&{}]/)
+      expect(run(js), text).to.equal(text)
+      if (text.includes('{{')) continue // starts a template, so it's code, not text
+      expect(run(titleExpression(`${text}{{ data.x }}${text}`)), text).to.equal(`${text}X${text}`)
+    }
   })
 
   it('gives Date and DateTime a focusable, labelled control', function () {
@@ -167,6 +191,50 @@ describe('Error summary (sc-34877)', function () {
     expect(html).to.include('&quot;title&quot;:&quot;Is it &lt; 5 and > 2?&quot;')
   })
 
+  it('puts a question first, with or without a question mark at the end', function () {
+    const prefix = title => card([{ type: 'Input.Text', id: 'a', title }]).match(/&quot;prefix&quot;:&quot;(.*?)&quot;\}/)[1]
+    for (const title of QUESTIONS) expect(prefix(title), title).to.equal(`${title} `)
+    for (const title of NOT_QUESTIONS) expect(prefix(title), title).to.equal('')
+  })
+
+  describe('titles with templates', function () {
+    // The list in the summary's v-for, run as Vue would, with the card's data
+    const summaryList = (html, data) => {
+      const list = html.match(/v-for="f in (\[.*?\])" :key="f.id"/)[1]
+        .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
+      return new Function('data', `return ${list}`)(data) // eslint-disable-line no-new-func
+    }
+    const title = "{{ data.type === 'OTHER' ? `Who is this ${data.kind} for?` : 'Organisation' }}" // eslint-disable-line no-template-curly-in-string
+
+    it('fills them in, in the summary', function () {
+      const html = card([{ type: 'Input.ChoiceSet', id: 'org', title, choices: [] }])
+      const [other] = summaryList(html, { type: 'OTHER', kind: 'concern' })
+      expect(other.title).to.equal('Who is this concern for?')
+      expect(other.prefix).to.equal('Who is this concern for? ')
+      expect(other.ask).to.equal('select')
+      const [org] = summaryList(html, { type: 'PHONE' })
+      expect(org.title).to.equal('Organisation')
+      expect(org.prefix).to.equal('')
+    })
+
+    it('fills them in, in the message above the input', function () {
+      expect(build({ type: 'Input.Text', id: 'a', title: 'Name of {{ data.who }}' }))
+        .to.include("{{ fieldErrorMessage('a', { title: [\"Name of \",(data.who)].join(''), ask: 'enter' }) }}")
+    })
+
+    it('keeps < and && in a template, and shows nothing for a missing value', function () {
+      const html = card([{ type: 'Input.Text', id: 'a', title: '<b>Room</b> {{ data.n <b.length && data.n > 0 ? "small" : data.none }}<br>More' }])
+      expect(html).to.include('data.n &lt;b.length &amp;&amp; data.n > 0')
+      const text = card([{ type: 'Input.Text', id: 'a', title: 'Room{{ data.none }}' }])
+      expect(summaryList(text, {})[0].title).to.equal('Room')
+    })
+
+    it('does not run a title until its message shows', function () {
+      const html = card([{ type: 'Input.Text', id: 'a', title: 'Name of {{ data.person.name }}', showWhen: 'data.person' }])
+      expect(() => summaryList(html, {})).to.not.throw()
+    })
+  })
+
   it('is left out of cards with no inputs', function () {
     expect(card([{ type: 'TextBlock', text: 'Hello' }])).to.not.include('error-summary')
   })
@@ -175,14 +243,14 @@ describe('Error summary (sc-34877)', function () {
 describe('Input tag beside the label (sc-35359)', function () {
   const tag = { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.c' }
 
-  it('puts the tag inside the label, after the text, styled as a Chip', function () {
+  it('puts the tag inside the label, after the text, styled as a Tag', function () {
     const html = build({ type: 'Input.ChoiceSet', id: 'c', title: 'Occupants', style: 'expanded', choices: [], tag })
-    expect(html).to.include(`<span class="form-label" id="cardscript-input-c-label">Occupants ${builders.Chip.conversionFunction(tag, { flush: true })}</span>`)
-    expect(html).to.include('<template v-if="!data.c"><q-chip class="space-my-1 space-mx-0 status-tag')
-    expect(html).to.include('icon="warning"')
+    expect(html).to.include(`<span class="form-label" id="cardscript-input-c-label">Occupants ${builders.Tag.conversionFunction(tag, { flush: true })}</span>`)
+    expect(html).to.include('<template v-if="!data.c"><span class="space-my-1 space-mx-0 status-tag bg-warn-container">')
+    expect(html).to.include('<q-icon name="warning" aria-hidden="true"></q-icon>')
 
     const text = build({ type: 'Input.Text', id: 'a', title: 'Name', tag })
-    expect(text).to.include(`<label class="form-label" for="cardscript-input-a">Name ${builders.Chip.conversionFunction(tag, { flush: true })}</label>`)
+    expect(text).to.include(`<label class="form-label" for="cardscript-input-a">Name ${builders.Tag.conversionFunction(tag, { flush: true })}</label>`)
   })
 
   it('works on every input that uses the shared layout', function () {
@@ -213,13 +281,13 @@ describe('Input tag beside the label (sc-35359)', function () {
     expect(html).to.include('Missing risk factor')
   })
 
-  it('leaves a Chip on its own with space either side', function () {
-    expect(build({ type: 'Chip', text: 'New' })).to.include('class="space-ma-1 status-tag')
-    expect(build({ type: 'Chip', text: 'New', spacing: 'large' })).to.include('class="space-my-6 space-mx-1 status-tag')
+  it('leaves a Tag on its own with space either side', function () {
+    expect(build({ type: 'Tag', text: 'New' })).to.include('class="space-ma-1 status-tag')
+    expect(build({ type: 'Tag', text: 'New', spacing: 'large' })).to.include('class="space-my-6 space-mx-1 status-tag')
   })
 
   it('leaves inputs without a tag as they were', function () {
-    expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('q-chip')
+    expect(build({ type: 'Input.Text', id: 'a', title: 'A' })).to.not.include('status-tag')
   })
 })
 

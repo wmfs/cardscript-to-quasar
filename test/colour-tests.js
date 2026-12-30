@@ -4,15 +4,12 @@
 const chai = require('chai')
 const expect = chai.expect
 const { colour, line, fill, tint, COLOUR_NAMES } = require('./../lib/utils/color-reference')
-const ComponentBuilder = require('./../lib/utils/Component-builder')
-const applyBadge = require('./../lib/utils/apply-badge')
+const Tag = require('./../lib/builders/Tag')
 
 const QUASAR_NAMES = /"(primary|secondary|accent|positive|negative|warning|dark|black|grey(-\d+)?|light)"/
 
-function badgeHtml (props) {
-  const builder = new ComponentBuilder({ type: 'TextBlock' })
-  applyBadge({ source: builder.addTag('div'), text: 'Badge', ...props })
-  return builder.compile()
+function tagHtml (props) {
+  return Tag({ type: 'Tag', text: 'Tag', ...props }, null)
 }
 
 describe('one colour list on design tokens (sc-34749)', function () {
@@ -116,17 +113,9 @@ describe('components use the colour list (sc-34749)', function () {
     expect(html).to.not.match(/'primary'|'positive'|'negative'/)
   })
 
-  it('badges take colour or color, colour first', () => {
-    expect(badgeHtml({ colour: 'good' })).to.include('bg-ok-container')
-    expect(badgeHtml({ color: 'good' })).to.include('bg-ok-container')
-    expect(badgeHtml({ colour: 'attention', color: 'good' })).to.include('bg-danger-container')
-    expect(badgeHtml({ colour: 'ok', floating: true })).to.include('color="ok" text-color="white"')
-  })
-
-  it('status tags are pills, not square (sc-35342)', () => {
-    expect(badgeHtml({ colour: 'good' })).to.include('status-tag bg-ok-container')
-    expect(badgeHtml({ colour: 'good' })).to.not.include('square')
-    expect(badgeHtml({})).to.include('status-tag bg-neutral-container')
-    expect(badgeHtml({ colour: 'ok', floating: true })).to.not.include('status-tag')
+  it('tags take color, old names included (sc-35116)', () => {
+    expect(tagHtml({ color: 'good' })).to.include('status-tag bg-ok-container')
+    expect(tagHtml({ color: 'good' })).to.not.include('square')
+    expect(tagHtml({})).to.include('status-tag bg-neutral-container')
   })
 })

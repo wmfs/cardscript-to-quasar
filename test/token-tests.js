@@ -48,7 +48,7 @@ describe('design token tests (sc-35040)', function () {
 })
 
 describe('colour fills and tints (sc-35040)', function () {
-  const Chip = require('./../lib/builders/Chip')
+  const Tag = require('./../lib/builders/Tag')
   const Action = require('./../lib/builders/Action-template')
   const { fill, tint } = require('./../lib/utils/color-reference')
 
@@ -64,47 +64,45 @@ describe('colour fills and tints (sc-35040)', function () {
     expect(html).to.not.include('text-white')
   })
 
-  it('Chip is a status tag with a tint, not an outlined chip (sc-35342)', () => {
-    const html = Chip({ type: 'Chip', text: 'Done', color: 'good' }, null)
+  it('Tag is a status tag with a tint, not an outlined chip (sc-35342)', () => {
+    const html = Tag({ type: 'Tag', text: 'Done', color: 'good' }, null)
     expect(html).to.include('class="space-ma-1 status-tag bg-ok-container"')
     expect(html).to.not.include('chip-outlined')
   })
 
-  it('Chip with no colour is a neutral status tag', () => {
-    const html = Chip({ type: 'Chip', text: 'Draft' }, null)
+  it('Tag with no colour is a neutral status tag', () => {
+    const html = Tag({ type: 'Tag', text: 'Draft' }, null)
     expect(html).to.include('status-tag bg-neutral-container')
   })
 
-  it('Badge is a status tag with a tint', () => {
-    const html = Chip({ type: 'Chip', style: 'badge', text: 'Light', color: 'light' }, null)
+  it('Tag with an old colour name is a status tag with a tint', () => {
+    const html = Tag({ type: 'Tag', text: 'Light', color: 'light' }, null)
     expect(html).to.include('status-tag bg-neutral-container')
     expect(html).to.not.include('text-color')
   })
 
-  it('standard buttons are neutral with dark text', () => {
-    const html = Action({ type: 'Action.Cancel', title: 'Back' }, {}) + Action({ type: 'Action.Submit', title: 'Go', color: 'standard' }, {})
-    expect(html).to.not.include('color="light"')
-    expect(html).to.not.include('color="grey-5"')
-    expect(html.match(/color="neutral" text-color="on-neutral"/g)).to.have.length(2)
+  it('Back and Cancel are outlined secondary buttons; color standard is a neutral fill with dark text', () => {
+    const back = Action({ type: 'Action.Cancel', title: 'Back' }, {})
+    expect(back).to.include('outline color="brand"')
+    expect(back).to.include('action-btn--secondary')
+    const grey = Action({ type: 'Action.Submit', title: 'Go', color: 'standard' }, {})
+    expect(grey).to.include('color="neutral" text-color="on-neutral"')
+    expect(back + grey).to.not.match(/color="(light|grey-5)"/)
   })
 })
 
 describe('lines on white (sc-35040 review)', function () {
   const TabSetBuilder = require('./../lib/builders/TabSet')
-  const ComponentBuilder2 = require('./../lib/utils/Component-builder')
-  const applyBadge = require('./../lib/utils/apply-badge')
+  const Tag = require('./../lib/builders/Tag')
 
   it('light and standard tab bars use the secondary text colour', () => {
     const html = TabSetBuilder({ type: 'TabSet', id: 't', color: 'light', tabs: [{ title: 'One' }] }, {})
     expect(html).to.include('indicator-color="subtle"')
   })
 
-  it('outlined light badges use the secondary text colour', () => {
-    const builder = new ComponentBuilder2({ type: 'TextBlock' })
-    const source = builder.addTag('div')
-    applyBadge({ source, color: 'standard', text: 'Draft', outline: true })
-    const html = builder.compile()
-    expect(html).to.include('color="subtle"')
+  it('outlined light tags use the secondary text colour', () => {
+    const html = Tag({ type: 'Tag', color: 'standard', text: 'Draft', outline: true }, null)
+    expect(html).to.include('text-subtle')
     expect(html).to.not.include('grey-5')
   })
 })

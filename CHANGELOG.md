@@ -1,3 +1,56 @@
+## [1.294.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.1...v1.294.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34906] Input.ChoiceSet fieldset, choice hints, None of these and follow-ups ([#517](https://github.com/wmfs/cardscript-to-quasar/issues/517)) ([48cc1c0](https://github.com/wmfs/cardscript-to-quasar/commit/48cc1c06a777fbf355bdbd5cf99049462c2f5502))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.27.0 ([#513](https://github.com/wmfs/cardscript-to-quasar/issues/513)) ([41bae02](https://github.com/wmfs/cardscript-to-quasar/commit/41bae022ed8deeea8b5824dd564513ef1b15c35d))
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#516](https://github.com/wmfs/cardscript-to-quasar/issues/516)) ([0897351](https://github.com/wmfs/cardscript-to-quasar/commit/089735107f13f6252451a20cf39ac5abb32f49e6))
+
+## [1.293.1](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.0...v1.293.1) (2026-12-22)
+
+### Bug Fix(es) :bug:
+
+* [sc-35461] Error messages: fill in templates in titles, and stop doubled verbs ("Enter enter date…") ([#515](https://github.com/wmfs/cardscript-to-quasar/issues/515)) ([66a850b](https://github.com/wmfs/cardscript-to-quasar/commit/66a850b7d74d611a2bea42eb966e404d6395dfbd))
+
+## [1.293.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.292.0...v1.293.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#514](https://github.com/wmfs/cardscript-to-quasar/issues/514)) ([8f8e3c0](https://github.com/wmfs/cardscript-to-quasar/commit/8f8e3c02322ae0bd72ca23cf27528bd41f3ae8e4))
+
+## [1.292.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.291.0...v1.292.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35436] Tag: Table flag and Collapsible badge use the Tag builder ([#512](https://github.com/wmfs/cardscript-to-quasar/issues/512)) ([d13b4c4](https://github.com/wmfs/cardscript-to-quasar/commit/d13b4c4b849683fe12c232a18f32f6435ecd1905))
+
+## [1.291.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.290.0...v1.291.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35116] Tag: merge Chip and List/FactSet/MarkupTable badges into one Tag element ([#511](https://github.com/wmfs/cardscript-to-quasar/issues/511)) ([4bbc42f](https://github.com/wmfs/cardscript-to-quasar/commit/4bbc42fc70b02a07fbb4dd58d132c48741d5f2d9))
+
+## [1.290.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.289.0...v1.290.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34765] Chip → Tag and TagGroup, and Icon size and altText ([#509](https://github.com/wmfs/cardscript-to-quasar/issues/509)) ([5ea0896](https://github.com/wmfs/cardscript-to-quasar/commit/5ea08965f5930394fe589ba94d8c6814fb42cd24))
+
+## [1.289.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.288.0...v1.289.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35350] Buttons: standard height, labels never wrap  ([#508](https://github.com/wmfs/cardscript-to-quasar/issues/508)) ([13dae65](https://github.com/wmfs/cardscript-to-quasar/commit/13dae65a8b62282316a3998595427ebd709f51f7))
+
+## [1.288.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.287.0...v1.288.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34933] Shared button styles, icons and tooltips for all actions ([#507](https://github.com/wmfs/cardscript-to-quasar/issues/507)) ([4048ab6](https://github.com/wmfs/cardscript-to-quasar/commit/4048ab636f3d5d10b1a123e3ce4df4928b8ed15a))
+
 ## [1.287.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.286.0...v1.287.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
