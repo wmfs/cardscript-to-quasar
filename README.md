@@ -80,7 +80,7 @@ An `Input.ChoiceSet` shown as radios or checkboxes is a fieldset, with its `titl
 
 - **Hint for a choice:** `subtitle` on the choice. `divider` puts text such as "or" on its own line above it
 - **"None of these":** `noneOption: true` on a multi-select, or `{ title, value, divider }` to change it. Selecting it clears the other choices, and selecting another choice clears it. It saves `["NONE"]`, so it's different from no answer (`[]`)
-- **Follow-up questions:** `showUnder` on an input shows it under a choice of a question before it in the same list, or below a dropdown, while that choice is selected. Its answer is cleared on submit if it's hidden, except in a card list, where it's saved with the row. It can't go under "None of these". Add `showWhen` only for another condition: both must be true. If it always needs an answer while it shows, use `required`, not `requiredIf`
+- **Follow-up questions:** `showUnder` on an input shows it under a choice of a question before it in the same list, or below a dropdown, while that choice is selected. A hidden follow-up doesn't stop a submit. Its answer should be cleared on submit: the host app does that with `visibility.clearHidden` from `@wmfs/cardscript-schema`, unless the follow-up has `keepWhenHidden`. It can't go under "None of these". Add `showWhen` only for another condition: both must be true. If it always needs an answer while it shows, use `required`, not `requiredIf`
 
 ```json
 { "type": "Input.ChoiceSet", "id": "reason", "title": "Reason", "style": "expanded", "choices": [{ "title": "Other", "value": "OTHER" }] },
