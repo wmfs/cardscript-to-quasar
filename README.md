@@ -74,6 +74,26 @@ Every input has the same layout, GOV.UK style: label, hint (`subtitle`), error m
 - **Placeholders:** avoid them. Put guidance in `subtitle`
 - **`width`** on text and number inputs: `postcode`, `10`, `20` or `full` (default)
 
+### Radios and checkboxes
+
+An `Input.ChoiceSet` shown as radios or checkboxes is a fieldset, with its `title` as the legend.
+
+- **Hint for a choice:** `subtitle` on the choice. `divider` puts text such as "or" on its own line above it
+- **"None of these":** `noneOption: true` on a multi-select, or `{ title, value, divider }` to change it. Selecting it clears the other choices, and selecting another choice clears it. It saves `["NONE"]`, so it's different from no answer (`[]`)
+- **Follow-up questions:** `showUnder` on an input shows it under a choice of a question before it in the same list, or below a dropdown, while that choice is selected. Its answer is cleared on submit if it's hidden, except in a card list, where it's saved with the row. It can't go under "None of these". Add `showWhen` only for another condition: both must be true. If it always needs an answer while it shows, use `required`, not `requiredIf`
+
+```json
+{ "type": "Input.ChoiceSet", "id": "reason", "title": "Reason", "style": "expanded", "choices": [{ "title": "Other", "value": "OTHER" }] },
+{
+  "type": "Input.Text", "id": "reasonOther", "title": "What is the reason?",
+  "showUnder": { "id": "reason", "value": "OTHER" }
+}
+```
+
+A follow-up can have its own follow-ups. Keep to two levels: each one is indented.
+
+### Host app
+
 The host app's component must provide:
 
 | Name | What it is |
@@ -83,7 +103,7 @@ The host app's component must provide:
 | `fieldErrorMessage(id)` | The message for the field's current error |
 | `focusField(id)` | Scroll to the field and put focus in it |
 
-and these classes: `form-group`, `form-group--error`, `form-label-row`, `form-label`, `form-hint`, `form-error-message`, `input-width-postcode`, `input-width-10`, `input-width-20`, `visually-hidden`, `error-summary`, `error-summary__title` and `error-summary__list`. After a failed submit, focus `#cardscript-error-summary`.
+and these classes: `form-group`, `form-group--error`, `form-label-row`, `form-label`, `form-hint`, `form-error-message`, `input-width-postcode`, `input-width-10`, `input-width-20`, `visually-hidden`, `choice-group`, `choice-option`, `choice-option__text`, `choice-divider`, `choice-reveal`, `error-summary`, `error-summary__title` and `error-summary__list`. After a failed submit, focus `#cardscript-error-summary`.
 
 ## Action buttons
 
