@@ -1,3 +1,14 @@
+## [1.294.0](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.1...v1.294.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34906] Input.ChoiceSet fieldset, choice hints, None of these and follow-ups ([#517](https://github.com/wmfs/cardscript-to-quasar/issues/517)) ([48cc1c0](https://github.com/wmfs/cardscript-to-quasar/commit/48cc1c06a777fbf355bdbd5cf99049462c2f5502))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.27.0 ([#513](https://github.com/wmfs/cardscript-to-quasar/issues/513)) ([41bae02](https://github.com/wmfs/cardscript-to-quasar/commit/41bae022ed8deeea8b5824dd564513ef1b15c35d))
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#516](https://github.com/wmfs/cardscript-to-quasar/issues/516)) ([0897351](https://github.com/wmfs/cardscript-to-quasar/commit/089735107f13f6252451a20cf39ac5abb32f49e6))
+
 ## [1.293.1](https://github.com/wmfs/cardscript-to-quasar/compare/v1.293.0...v1.293.1) (2026-12-22)
 
 ### Bug Fix(es) :bug:
