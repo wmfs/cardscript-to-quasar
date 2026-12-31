@@ -115,26 +115,6 @@ describe('Shared input layout (sc-34877)', function () {
       expect(run(titleExpression(`${text}{{ data.x }}${text}`)), text).to.equal(`${text}X${text}`)
     }
   })
-
-  it('gives Date and DateTime a focusable, labelled control', function () {
-    for (const type of ['Input.Date', 'Input.DateTime']) {
-      const html = build({ type, id: 'd', title: 'Visit date' })
-      expect(html).to.include('<span class="form-label" id="cardscript-input-d-label">Visit date</span>')
-      expect(html).to.include('<template v-slot:control><div id="cardscript-input-d" class="self-center full-width no-outline" tabindex="0" role="textbox" aria-readonly="true" aria-labelledby="cardscript-input-d-label"')
-      expect(html).to.not.include('for="cardscript-input-d"')
-    }
-  })
-
-  it('names an untitled Date or DateTime with aria-label, not a missing label', function () {
-    const date = build({ type: 'Input.Date', id: 'd' })
-    expect(date).to.include('aria-label="Date"')
-    expect(date).to.not.include('aria-labelledby')
-    expect(build({ type: 'Input.DateTime', id: 'd' })).to.include('aria-label="Date and time"')
-  })
-
-  it('keeps the GDS date layout until sc-34894', function () {
-    expect(build({ type: 'Input.Date', id: 'd', theme: 'GDS' })).to.not.include('form-group')
-  })
 })
 
 describe('Error summary (sc-34877)', function () {

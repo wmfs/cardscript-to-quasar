@@ -60,14 +60,14 @@ describe('Host requests', () => {
     expect(template).to.contain(":form-fields=\"host({ type: 'upload', from: 'Input.FileUpload', id: 'doc', endpoint: { name: 'test_upload_1_0' }, fields: [{name:'uprn',value:`${data.uprn}`}] })\"") // eslint-disable-line no-template-curly-in-string
   })
 
-  it('a date with an endpoint updates the card, then asks the host to fetch', () => {
+  it('a date with an endpoint asks the host to fetch once it is a real date', () => {
     const template = build({ type: 'Input.Date', id: 'd', onSelectionEndpoint: { name: 'test_date_1_0' } })
-    expect(template).to.contain("val => (data.d = val, action('DateTimeEntry', { val, dataPath: 'data.d', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.Date', endpoint: { name: 'test_date_1_0' } }))")
+    expect(template).to.contain("@entered=\"val => (action('DateTimeEntry', { val, dataPath: 'data.d', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.Date', endpoint: { name: 'test_date_1_0' } }))")
   })
 
-  it('a date and time with an endpoint updates the card, then asks the host to fetch', () => {
+  it('a date and time with an endpoint asks the host to fetch once it is real', () => {
     const template = build({ type: 'Input.DateTime', id: 'dt', onSelectionEndpoint: { name: 'test_date_1_0' } })
-    expect(template).to.contain("val => (data.dt = val, action('DateTimeEntry', { val, dataPath: 'data.dt', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.DateTime', endpoint: { name: 'test_date_1_0' } }))")
+    expect(template).to.contain("@entered=\"val => (action('DateTimeEntry', { val, dataPath: 'data.dt', resetDataPaths: null }), host({ type: 'fetch', from: 'Input.DateTime', endpoint: { name: 'test_date_1_0' } }))")
   })
 
   it('dates without an endpoint do not call the host', () => {

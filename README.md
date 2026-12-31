@@ -92,6 +92,25 @@ An `Input.ChoiceSet` shown as radios or checkboxes is a fieldset, with its `titl
 
 A follow-up can have its own follow-ups. Keep to two levels: each one is indented.
 
+### Dates and times
+
+`Input.Date`, `Input.DateTime` and `Input.Time` can be typed or chosen. The same `min` and `max` apply in the picker, when typed and on submit: see "Dates and times" in cardscript-schema's README for what they can be.
+
+- **`style: "picker"`** (default): one box to type in, with a button that opens a calendar, a clock, or one then the other. For recent and future dates
+- **`style: "boxes"`** on a date, or a date and time: a fieldset with a box each for day, month and year. For dates people know or copy, such as a date of birth. `autocomplete: "bday"` only if it's the user's own
+- A missing part is never guessed. The answer is `null` until it's a real date, and `onSelectionEndpoint` and `onChangeResetDataPaths` wait for one
+
+The host app registers two Vue components for them. Both get `field` (`{ type, min, max, withSeconds }`), `data` (the card's data, for limits from other answers), `label` (the question, to name their buttons), `clearable`, `model-value` (the answer), and `typed` (what the user typed while it isn't a real date). They emit `update:model-value`, `update:typed`, `entered` (a real date was typed or chosen) and `blur` (the user has left it).
+
+| Component | Also gets |
+| --------- | --------- |
+| `cardscript-date-input` | `for`, `aria-describedby` and `aria-invalid`, for the box |
+| `cardscript-date-boxes` | `for` (the id of the first box), `invalid` and `autocomplete` |
+
+`Input.DateRange` uses a third, `cardscript-date-range`. It shows both dates in one field and opens a calendar. It gets `field` (`{ type, startId, endId, min, max, maxDays }`), `data`, `start` and `end` (the answers), `for` (the id of its button), `labelled-by`, `described-by`, `label` and `clearable`. It emits `change` with `{ start, end }` and `blur`. Its error is under the element's own `id`, in `v$.data`.
+
+If the rendered card has a `now` (a date), limits are checked again each time it changes.
+
 ### Host app
 
 The host app's component must provide:
